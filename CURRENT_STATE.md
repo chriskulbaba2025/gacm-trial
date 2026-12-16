@@ -3,6 +3,8 @@
 > **LATEST STATE — 2026-10-31.** This section supersedes older "Current phase", "Current objective", and "Next authorized action" headings below for currentness and branch status. Older sections are preserved as historical evidence.
 
 ## Latest governance and branch status
+- **Universal launch admission (local governance candidate, 2026-12-16):** See docs/GACM_EXECUTABLE_LAUNCH_ADMISSION_V1.md. Mandatory executable pre-sign and native dispatch qualification for future launches; actual installed enforcement remains subject to exact-candidate activation. Preserve existing approvals, active execution and historical evidence.
+
 
 - **Repository and branch:** `chriskulbaba2025/gacm-trial`, `main`. Resolve exact HEAD fresh at execution. Historical post-PR #7 merge SHA: `8c3ec15a847ad30e0035f4950c995f7b595a040f` (not a future pinned identity).
 - **Accepted Foundation:** F17. Its exact application candidate is `e31edc33a0e986427d457673f71a2a048983c722` in the separate `chriskulbaba2025/gacm-qualification-sandbox`. Evidence: `docs/governance/FOUNDATION_17_ACCEPTANCE_20261005.json`. F18 has NOT STARTED.

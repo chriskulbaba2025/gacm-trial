@@ -1,0 +1,25 @@
+# Charter mandatory executable launch admission v1
+
+## Scope and activation
+
+This additive contract applies to new governed execution launches across projects. It preserves the frozen base methodology, previously accepted evidence and owner-signed authorization scope. Runtime enforcement is established only by independent exact-candidate qualification and coordinated activation of the registered controller, not by this document or a design-review score.
+
+## Required prelaunch sequence
+
+1. Resolve current authoritative governance and controller identity, the exact registered project/repository/ref, physical workspace binding and candidate digest.
+2. Freeze the original objective, measurable criteria, allowed and forbidden scope, independent verification contract, recipes, provider/model/effort, expenditure, duration, attempt limits and recovery boundaries.
+3. Validate installed dependencies, executable availability, subscription authentication, effective executor context, proof storage, recipe action feasibility, criterion mapping and minimum execution window.
+4. Execute the registered immutable independent baseline verifier against the exact workspace. Require baseline execution, positive and negative verifier controls, real integration inputs, preserved evidence and recovery-contract checks. Expected product defects may be reproduced; verifier/infrastructure failure is HOLD. Qualification performs no model dispatch, provider expenditure or production mutation.
+5. Persist the exact executable receipt and underlying execution evidence under owner-protected authority storage. Bind the receipt to the plan, repository, workspace, controller, governance, verifier, artifact manifest and runtime environment. Only then prompt for owner authorization; revalidate immediately before signing.
+6. At the common native dispatch boundary, recheck signature, receipt currentness and scope under the applicable native execution lock. Reject missing, stale or tampered qualification and duplicate launches before consuming a builder attempt. CLI, PowerShell, MCP, scheduler and Business dispatch must use this boundary. No alternative unsigned launch or bypass.
+7. Preserve existing executed-batch recovery and accepted proof. Existing unstarted plans without required evidence HOLD pending authorized reconciliation. Existing signed standing read-only workflows execute their frozen independent baseline checks under their exact standing grant; no scope expansion or automatic re-signing.
+
+## Closure and adoption
+
+A launch-checklist PASS is admission evidence only. Product acceptance still requires the original lifecycle and independent runtime verification. Reuse exact matching evidence and avoid unnecessary historical review. Generic failures must be repaired at their owning boundary. No automatic model escalation, subagents, new expenditure or production mutation.
+
+New controller activation and governance publication require the established release/maintenance authorization, exclusive native lock, preservation of active execution and rollback identity, exact repository currentness and coordinated canonical authority re-pinning. An active or unresolved project lease blocks controller replacement. Existing signed identities must not be silently altered.
+
+## Implementation reference
+
+Local controller candidate: c373f9a8921e0d2dec6a6c9b026ac33527634eb3, derived from installed e3e4f932609fa5fd12601aee0a8c09bc489d4995. Candidate proof: 62 deterministic regression tests, TypeScript validation, isolated native two-tranche launch oracle with simulated Codex and actual verifier. Publication, installed-runtime activation and live standing-workflow qualification are not established by this candidate.

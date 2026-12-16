@@ -10,6 +10,8 @@ Internal consistency is not authority. Chat memory, local availability, prior re
 
 Every governed closure run must resolve this manifest against live repository state before execution.
 
+Additive launch-admission requirement: docs/GACM_EXECUTABLE_LAUNCH_ADMISSION_V1.md governs executable readiness before new owner signatures and native dispatch once this additive contract and its independently qualified controller are activated. Historical authority identities and accepted proofs remain unchanged.
+
 ## Authoritative identities
 
 | Authority | Repository / ref | Frozen identity | State |
