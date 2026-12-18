@@ -1,3 +1,15 @@
+# Charter shared controller reliability - current release record (2026-12-18)
+
+This release record supersedes earlier dated controller identity statements below; their historical evidence is retained. Owner approved adoption of the exact qualified controller 03ad4d194d200042dd0f17753f6756959d7d8d80, tree 55c94083471b795674b559ca2881ffdac07f9fd3, from installed baseline 461e111764909e6f75de3b462786c75cf0afcc68.
+
+- Native Windows qualification: 50/50 commands PASS, exact clean candidate. Readiness and pre-sign checks PASS. Actual signed native qualification CHARTER-RELIABILITY-NATIVE-QUALIFICATION-20261218-AUTH2: two real Codex executions accepted; one genuine verifier timeout, one successful verification-only retry, no replay, independently verified terminal COMPLETE. Authorization-to-dispatch elapsed 0.24 seconds. Recorded provider expenditure USD 0. Historical predecessor and evidence preserved.
+- Adoption is authorized only under the existing protected exclusive maintenance procedure with exact hosted CI, additive Git lineage, approved manifest change and unchanged dependency lock, preserved project evidence, verified rollback and current canonical pin. The protected CURRENT-CONTROLLER pointer, activation receipt, exact remote identity and restarted runtime/Pulse/Telegram readbacks establish operational identity; this document alone does not assert activation or live PowerShell-path acceptance.
+- Intended outcome: dependable deterministic preparation, signed local Codex dispatch, scoped execution, durable independent verification, bounded recovery and preserved evidence. Claude is outside the owner's scope. Product-specific acceptance, separate standing grants and any Business/scheduler/MCP path remain separately governed according to applicability.
+- No Omnipressence product execution or release is authorized by this record. Preserve previous approvals and spent attempts. Do not replay completed batches. Fresh project-specific admission must satisfy current governance and installed-controller identity after shared qualification.
+- Existing governing contracts remain unchanged. Historical Foundation records below remain evidence, not new execution authority.
+
+---
+
 # GACM Trial — Current State
 
 > **LATEST STATE — 2026-10-31.** This section supersedes older "Current phase", "Current objective", and "Next authorized action" headings below for currentness and branch status. Older sections are preserved as historical evidence.
