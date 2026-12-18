@@ -1,3 +1,12 @@
+# Charter deterministic preparation gate - owner-approved adoption boundary (2026-12-18)
+
+Owner approved exact controller candidate `cb7218ce0b2d56f4d3d45c7a7cd399577826e4f3` (tree `b5ed3aff39852a657252d26c33b17488be728399`), direct parent `03ad4d194d200042dd0f17753f6756959d7d8d80`. The existing native Codex operational qualification of the parent remains PASS and its immutable proof is retained. This narrow delta makes the existing `assertLaunchVerifierIntegrity` gate automatic in unsigned `batch:prepare` before reviewable staging output and the receipt become visible, with frozen candidate checks before and after. It does not dispatch a model or replace independent AI review, executable launch qualification, protected registration or signed admission.
+
+- Exact candidate Windows qualification: 50/50 commands PASS (49 native selftest files plus typecheck), clean checkout before and after. The same five new CLI negative controls reproduced erroneous staging on the parent and passed on the candidate: oversized argument, missing reviewed manifest, CRLF byte drift, missing Git baseline and candidate drift. Independent Luna Medium read-only delta review: PASS, six gates, zero findings. Review workflow run 50410755264 must be successful on the exact candidate before adoption.
+- Activation requires owner-authorized protected exclusive maintenance, exact hosted candidate and controller-main CI, governance CI, additive lineage, unchanged dependency lock, verified rollback, unchanged canonical contracts, protected manifest/evidence preservation and re-pinned current governance. Actual protected pointer, source, native unsigned CLI readback, terminal proof, restarted Telegram and Pulse establish adoption; this record alone does not assert activation or a new real Codex builder run.
+- All prior project authority, signed identities, attempts, completed proof and production remain unchanged. Claude is excluded. All other product gates remain HOLD, with separate fresh scoped admission and release authorization required. No replay, product dispatch or release is granted by this update.
+
+---
 # Charter shared controller reliability - current release record (2026-12-18)
 
 This release record supersedes earlier dated controller identity statements below; their historical evidence is retained. Owner approved adoption of the exact qualified controller 03ad4d194d200042dd0f17753f6756959d7d8d80, tree 55c94083471b795674b559ca2881ffdac07f9fd3, from installed baseline 461e111764909e6f75de3b462786c75cf0afcc68.
