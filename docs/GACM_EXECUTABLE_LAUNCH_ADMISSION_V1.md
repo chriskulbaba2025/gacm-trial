@@ -22,4 +22,10 @@ New controller activation and governance publication require the established rel
 
 ## Implementation reference
 
+The 2026-12-17 [controller release](https://github.com/chriskulbaba2025/gacm-controller/commit/a17cd4f16c0784341579cbd975f326eb34925dc5) supersedes the previous source identity. The exact commit passed [hosted checks](https://github.com/chriskulbaba2025/gacm-controller/actions/runs/50207575521) and full native Windows qualification. The controller checks protected inputs before dispatch, distinguishes independent-only checks, and binds the C3.1 before and after evidence to its approved scope. The specialized C3.1 check does not establish general negative controls for every product.
+
+Use the current protected activation receipt for runtime identity. A release does not refresh existing admission receipts, standing grants or owner signatures. Preserve historical evidence and obtain fresh authorization for affected work under the existing launch sequence.
+
+### Historical activation on 2026-12-16
+
 Qualified and locally activated controller: 3a62333ae163a6fcafb5d6fcad965867740f0cb7, derived from e3e4f932609fa5fd12601aee0a8c09bc489d4995. Verification: TypeScript PASS; 77/77 deterministic regression checks on the final candidate; 10/10 live-adapter and attachment regressions on the preceding candidate with identical Windows launch receipt containment; 8/8 final native launch oracle checks (simulated Codex and actual verifier). Protected runtime, Telegram and Pulse were restarted and checked at this exact controller SHA, with no active project leases and no provider or production mutation. Remote publication and hosted CI remain distinct verification boundaries. Live standing-workflow and real model-bearing product qualification are NOT_RUN. Existing signed plans and standing grants must not be rewritten or automatically re-signed after governance or controller identity changes.

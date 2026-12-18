@@ -3,6 +3,9 @@
 > **LATEST STATE — 2026-10-31.** This section supersedes older "Current phase", "Current objective", and "Next authorized action" headings below for currentness and branch status. Older sections are preserved as historical evidence.
 
 ## Latest governance and branch status
+- **Controller release, 2026-12-17.** [PR #3](https://github.com/chriskulbaba2025/gacm-controller/pull/3) established [controller a17cd4f16c0784341579cbd975f326eb34925dc5](https://github.com/chriskulbaba2025/gacm-controller/commit/a17cd4f16c0784341579cbd975f326eb34925dc5) on main. The reviewed tree is bdbf2d5667b15fc6dc04d7f8f603451fcfd34bb6. [Post-merge CI](https://github.com/chriskulbaba2025/gacm-controller/actions/runs/50207575521) passed all 43 selftest files on both operating systems. Native Windows qualification on the same commit passed type checking and all 192 tests with a clean checkout. The separate launch exercise passed all eight checks with a simulated executor.
+- Confirm the protected controller and this repository's current commit against the local activation receipt before any launch. Retain existing accepted work and spent attempts. Refresh affected plans, recipes, independent review and executable admission before an owner signs. This release grants no product execution or deployment authority.
+
 - **Universal launch admission (2026-12-16):** See docs/GACM_EXECUTABLE_LAUNCH_ADMISSION_V1.md. Mandatory executable pre-sign and native dispatch qualification for future launches; protected runtime and Pulse locally activated at controller 3a62333ae163a6fcafb5d6fcad965867740f0cb7. Native synthetic verification PASS; real product execution, live standing-workflow and hosted CI remain separate evidence boundaries. Existing approvals and historical evidence are retained; new or previously unstarted work must satisfy current launch authority.
 
 
