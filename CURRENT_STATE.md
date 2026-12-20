@@ -1,3 +1,13 @@
+# Charter native Codex execution policy (2026-12-20)
+
+Owner authorized independent qualification of controller 4384de3c7f515e925feb5dc8a930a59553446d9b (tree 38a39fdba96bc902352c941376a2d3a0a96f14c1, direct parent 5398a27c4e627398122e577c8bf9d4ffc8b1fa5c), followed by conditional publication and protected installation on PASS. Independent review SHA-256 ecc3157a78a1570cdb290f33b7f817f507ffe9255c9b522edb0aaf30c9675199 passed all six checks after Git provenance, dependencies and the legacy launcher guard were verified in an isolated checkout. The legacy PRYSM watchdog now records a diagnostic in its test path. Public callers still fail closed before entering that path. Windows qualification passed 52/52 commands, including TypeScript and 51 self-test files. Local fixture run passed 51/51 files. Exact hosted checks, protected installation and runtime readback must be verified separately.
+
+For newly prepared attached local Codex work with zero external provider spending, freeze UNTIL_OUTCOME_V1 as the duration policy before review. The worker has no elapsed-time or inactivity cutoff. No session seconds are allowed with this marker. Check execution feasibility against the signed attempt, cost and verifier limits. Numeric grants retain their original terms. No grant is silently extended or re-signed. Existing scope, identity, readiness, owner signature, expiry and revocation gates, sign-in and effect reconciliation, family diagnosis, recovery and independent acceptance remain required. Readiness and approval still expire at their own checkpoints. No new authority for standing, shared, paid or deterministic work.
+
+GENSEN pilot remains on HOLD. This maintenance release grants no product execution, new spending, signing, retry, acceptance, production deployment or publication of content. Retain all existing project records and attempt counts.
+
+---
+
 # Charter held continuation integration - owner-approved exact adoption boundary (2026-12-20)
 
 Candidate 5398a27c4e627398122e577c8bf9d4ffc8b1fa5c (tree aeacc6fb977032b2f3bb0a0dd79d1b4a75ee7452, direct parent 744afafa9fad5b9f7b0c1c75eed979e1fafe166e) unifies the native held continuation schema, continuation-specific readiness manifest address, historical signed budget accounting, exact parent-state and retained-wrapper references. Canonical staging and registration share the same manifest builder. The prior unsigned R3 registration HOLD is immutable; only a distinct successor may proceed. No signature, alternate execution grant, attempt refund, replay or changed provider/production authorization is introduced.
