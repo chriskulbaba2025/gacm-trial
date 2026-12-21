@@ -1,3 +1,15 @@
+# Charter preparation and final verification (2026-12-21)
+
+Owner authorized qualification, conditional publication and protected installation of controller cbbac334d8d406946f289b114dd4c7ba5fefe9f5 (tree b61d594dc4a684695e256053e7a619f8e5dc24b5, parent 4384de3c7f515e925feb5dc8a930a59553446d9b). Independent read-only review passed all five checks (SHA-256 68665289539f02b99966c8226cb2880ad6705b472b850df3b78b13126c4b10a5). The isolated Windows checkout passed TypeScript and all 51 tracked self-test files. The local CI fixture suite passed 51/51 files. Hosted checks, protected installation and runtime verification are recorded separately.
+
+For plans using GACM_CANONICAL_PREPARATION_V1, preserve the exact unsigned preparation receipt and register its hash with the reviewed files. Check the initial workspace, plan, policy, verifier, prepared files and any continuation evidence. Earlier plans retain their existing evidence requirements. Existing approvals and attempts remain unchanged.
+
+Final acceptance requires independent verification against the actual candidate and frozen objective. Each successful frozen check must match its tranche, source, candidate and check definition. Revalidate earlier criteria on the same candidate. Preparation does not confer final acceptance or permission to execute.
+
+PRYSM stays unsigned and paused. No application registration, signature, execution, deployment, content publication, retry or provider spending is authorized by this maintenance release. Recheck affected plan bindings before requesting any new signature.
+
+---
+
 # Charter native Codex execution policy (2026-12-20)
 
 Owner authorized independent qualification of controller 4384de3c7f515e925feb5dc8a930a59553446d9b (tree 38a39fdba96bc902352c941376a2d3a0a96f14c1, direct parent 5398a27c4e627398122e577c8bf9d4ffc8b1fa5c), followed by conditional publication and protected installation on PASS. Independent review SHA-256 ecc3157a78a1570cdb290f33b7f817f507ffe9255c9b522edb0aaf30c9675199 passed all six checks after Git provenance, dependencies and the legacy launcher guard were verified in an isolated checkout. The legacy PRYSM watchdog now records a diagnostic in its test path. Public callers still fail closed before entering that path. Windows qualification passed 52/52 commands, including TypeScript and 51 self-test files. Local fixture run passed 51/51 files. Exact hosted checks, protected installation and runtime readback must be verified separately.
