@@ -44,10 +44,18 @@ For other work, these controls are NOT_APPLICABLE and need no explanation.
 
 - Read the smallest authoritative part that decides the next action. Do not reread unchanged files or paste large dumps.
 - Reuse results that are still valid for the exact candidate.
-- Retry only for a new reason. The same output twice means diagnose, not repeat.
-- Keep only the tools and context the task needs.
 - Report the outcome, not the process.
 - Never skip a required check to save tokens, and never count a skipped check as a saving.
+
+Three protocols are adapted from Microsoft's [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) (MIT license, commit `7cdeb264383e9600445b1d86a6d5a4304a540ead`). They are written as instructions so they work with any model; none of its code is used here.
+
+| Protocol | Rule | Safeguard |
+| --- | --- | --- |
+| Project facts | Reuse a fact that repeated work has established, such as the command that works here. It is active after three sessions confirm it. | Remove it when contradicted. Keep ten at most, one line each. No secrets, guesses, or advice about completion or verification. |
+| Unused tools | Propose turning off a tool that went unused for five sessions, or for ten prompts across at least two sessions. | Never the tools for reading, editing and running. The owner decides, and it is reversible. |
+| Failure loops | When the same failure appears a second time without progress, name the repeated pattern and take one materially different approach, testing the new idea before editing. | A changing or narrowing failure is progress. Redirect once; at the third failed repair, stop and diagnose again. |
+
+A fact is a hint, never authority: it cannot change scope, approval, limits or required checks. Record facts only in files the tranche may change; otherwise report them to the owner. Use evidence the run already produced, with no extra model calls. An error that repeats across runs follows the repeated-error process instead of the three-session rule.
 
 ## Receipt
 

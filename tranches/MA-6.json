@@ -1,6 +1,6 @@
 {
   "tranche_id": "MA-6",
-  "objective": "Make Charter test once, verify once and move on, and provide self-contained instructions that work with any LLM or chat, without changing gacm-controller.",
+  "objective": "Make Charter test once, verify once and move on, and provide self-contained instructions that work with any LLM or chat, including token-saving protocols adapted from Microsoft TokenEconomizer, without changing gacm-controller.",
   "repository": "chriskulbaba2025/gacm-trial",
   "base_branch": "main",
   "start_sha": "0957f239506b972c54be4e030d010522a8f475d6",
