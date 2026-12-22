@@ -39,7 +39,7 @@ MA-3 provides recommendation-only risk classes and autonomy levels. `GACM_AUTONO
 ## Non-negotiable operating boundaries
 
 - One explicitly approved tranche, with frozen objective, SHA, environment, model/provider, budget, retry bounds, allowed paths and acceptance evidence; no autonomous next-tranche progression.
-- Default external Codex model **preference** is `gpt-5.6-luna` Medium unless the specific tranche says otherwise. Never silently switch, escalate, spawn parallel agents or incur additional provider charges.
+- Owner decision 2026-12-22: new product tranches start on `gpt-6.2-sol` Medium. After a failed independent check they move to `gpt-6.3-astra` Medium, then stop for the owner when their attempts run out. The signed plan names both models. Never use any other model, spawn agents inside a signed run or incur additional provider charges. Charter's own repositories, standing and Business MCP work keep `gpt-5.6-luna` Medium.
 - Resolve the real authoritative project files and actual runtime before action. Diagnose owning root cause and blast radius; use read-only solution discovery before custom implementation.
 - Generic owning-boundary repairs only; no fixture-target shortcuts, speculative proof, or invented acceptance. Reset diagnosis after three failed repairs in a defect family.
 - Targeted tests during repair, then the required wider regression and one independent verification of the exact candidate. Do not add further audits once it passes. Real browser/live acceptance is a separate gate where required.
