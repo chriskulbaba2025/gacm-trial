@@ -1,0 +1,33 @@
+{
+  "tranche_id": "MA-7",
+  "objective": "Let the owner's explicit approval satisfy the autonomy check on pull requests opened under the owner's account, without changing risk classes, levels or policy.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "4ab868465cef56a597d729b58d8a9329ac105958",
+  "model": "claude-opus-5-6",
+  "allowed_paths": [
+    ".github/workflows/gacm-autonomy.yml",
+    "src/gacm/metrics/autonomy.py",
+    "tests/test_autonomy_core.py",
+    "docs/GACM_AUTONOMY_LEVELS_V1.md",
+    "tranches/MA-7.json"
+  ],
+  "forbidden_paths": [
+    "AGENTS.md",
+    "CURRENT_STATE.md",
+    "docs/governance/**",
+    "policy/**",
+    "schemas/**",
+    "src/gacm/gate/**",
+    ".github/CODEOWNERS"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 3,
+  "budget": "one Claude project thread",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high"
+}

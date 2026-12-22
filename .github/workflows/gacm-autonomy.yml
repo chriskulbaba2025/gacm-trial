@@ -2,14 +2,60 @@ name: gacm-autonomy
 
 on:
   pull_request:
-  pull_request_review:
 
 permissions:
+  actions: read
   contents: read
-  pull-requests: read
+
+# A new push replaces a run that is still waiting, so approval is always for the current head.
+concurrency:
+  group: gacm-autonomy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
+  risk:
+    runs-on: ubuntu-latest
+    outputs:
+      needs_owner: ${{ steps.risk.outputs.needs_owner }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+      - name: Classify the change
+        id: risk
+        env:
+          PYTHONPATH: src
+          GACM_AUTONOMY_LEVEL: ${{ vars.GACM_AUTONOMY_LEVEL }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          from gacm.metrics.autonomy import allowed_at_level, parse_level, risk_class
+          paths=subprocess.check_output(["git","diff","--name-only",f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}"],text=True).splitlines()
+          cls=risk_class(paths, json.loads(Path("policy/risk_paths.json").read_text()))
+          level=parse_level(os.environ.get("GACM_AUTONOMY_LEVEL"))
+          needs_owner=not allowed_at_level(cls,level)
+          print(json.dumps({"class":cls,"level":level,"needs_owner":needs_owner}))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out: out.write(f"needs_owner={str(needs_owner).lower()}\n")
+          PY
+
+  # Pauses until the owner selects Review deployments > Approve and deploy. Nothing is deployed.
+  owner-approval:
+    needs: risk
+    if: needs.risk.outputs.needs_owner == 'true'
+    runs-on: ubuntu-latest
+    environment: owner-approval
+    steps:
+      - run: echo "Released by the owner-approval environment. Nothing is deployed."
+
   autonomy:
+    needs: [risk, owner-approval]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -18,29 +64,26 @@ jobs:
       - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: "3.12"
-      - name: Install pinned CI dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
-      - name: Check policy and current-head approval
+      - name: Confirm the owner approved this run
         env:
           PYTHONPATH: src
           GH_TOKEN: ${{ github.token }}
-          GACM_AUTONOMY_LEVEL: ${{ vars.GACM_AUTONOMY_LEVEL }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          RISK_RESULT: ${{ needs.risk.result }}
+          NEEDS_OWNER: ${{ needs.risk.outputs.needs_owner }}
+          GATE_RESULT: ${{ needs.owner-approval.result }}
         run: |
           python - <<'PY'
           import json, os, subprocess
-          from pathlib import Path
-          from gacm.metrics.autonomy import independent_approval_matches, parse_level, risk_class
-          repository=os.environ["GITHUB_REPOSITORY"]; number=os.environ["PR_NUMBER"]
-          pr=json.loads(subprocess.check_output(["gh","api",f"repos/{repository}/pulls/{number}"],text=True))
-          base=pr["base"]["ref"]; head=pr["head"]["sha"]; author=pr["user"]["login"]
-          paths=subprocess.check_output(["git","diff","--name-only",f"origin/{base}..{head}"],text=True).splitlines()
-          policy=json.loads(Path("policy/risk_paths.json").read_text())
-          cls=risk_class(paths, policy)
-          reviews=json.loads(subprocess.check_output(["gh","api",f"repos/{repository}/pulls/{number}/reviews"],text=True))
-          level=parse_level(os.environ.get("GACM_AUTONOMY_LEVEL"))
-          from gacm.metrics.autonomy import allowed_at_level
-          ok=allowed_at_level(cls,level) or independent_approval_matches(reviews,head,author)
-          print(json.dumps({"status":"PASS" if ok else "FAIL","class":cls,"level":level,"head":head,"author":author}))
-          raise SystemExit(0 if ok else 1)
+          from gacm.metrics.autonomy import autonomy_verdict
+          env=os.environ
+          approvals=[]
+          if env["NEEDS_OWNER"]!="false":
+              approvals=json.loads(subprocess.check_output(["gh","api",f"repos/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}/approvals"],text=True))
+          # The owner is read from the base commit so a pull request cannot name its own approver.
+          owner=json.loads(subprocess.check_output(["git","show",f"{env['BASE_SHA']}:policy/autonomy.json"],text=True))["owner"]
+          reason=autonomy_verdict(env["RISK_RESULT"],env["NEEDS_OWNER"],env["GATE_RESULT"],approvals,owner)
+          print(json.dumps({"status":"PASS" if reason is None else "FAIL","reason":reason}))
+          if reason=="OWNER_APPROVAL_NOT_RECORDED": print("::error::Add the owner as a required reviewer on the owner-approval environment in Settings > Environments, then re-run all jobs.")
+          raise SystemExit(0 if reason is None else 1)
           PY

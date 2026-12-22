@@ -3,6 +3,7 @@ import unittest
 from gacm.metrics.autonomy import (
     allowed_at_level,
     approval_matches,
+    autonomy_verdict,
     independent_approval_matches,
     codeowners_exceptions,
     parse_level,
@@ -40,6 +41,25 @@ class AutonomyCoreTests(unittest.TestCase):
     def test_author_cannot_satisfy_independent_approval(self):
         reviews = [{"user": {"login": "chriskulbaba2025"}, "state": "APPROVED", "commit_id": "head"}]
         self.assertFalse(independent_approval_matches(reviews, "head", "chriskulbaba2025"))
+
+    def test_owner_approval_of_this_run_passes(self):
+        approval = {"user": {"login": "owner"}, "state": "approved", "environments": [{"name": "owner-approval"}]}
+        self.assertIsNone(autonomy_verdict("success", "true", "success", [approval], "owner"))
+        self.assertIsNone(autonomy_verdict("success", "false", "skipped", [], "owner"))
+
+    def test_autonomy_fails_without_the_owners_recorded_approval(self):
+        approval = {"user": {"login": "owner"}, "state": "approved", "environments": [{"name": "owner-approval"}]}
+        for approvals in (
+            [],
+            [{**approval, "user": {"login": "stranger"}}],
+            [{**approval, "user": None}],
+            [{**approval, "state": "rejected"}],
+            [{**approval, "environments": [{"name": "other"}]}],
+        ):
+            with self.subTest(approvals=approvals):
+                self.assertEqual("OWNER_APPROVAL_NOT_RECORDED", autonomy_verdict("success", "true", "success", approvals, "owner"))
+        self.assertEqual("OWNER_APPROVAL_REJECTED_OR_FAILED", autonomy_verdict("success", "true", "failure", [approval], "owner"))
+        self.assertEqual("RISK_NOT_CLASSIFIED", autonomy_verdict("failure", "", "skipped", [approval], "owner"))
 
     def test_codeowners_must_match_risk_exceptions(self):
         risk = {"low": ["tests/test_*.py"], "medium": ["src/gacm/**/*.py"]}
