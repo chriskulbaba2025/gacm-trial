@@ -117,3 +117,13 @@ These fields supplement, and do not replace, the existing independent-verificati
 ## Implementation boundary
 
 This document provides an additive operating contract. It does not assert that `gacm-controller` currently enforces these controls. A future controller-boundary tranche must inspect the actual controller, map each field and negative control to an owning implementation boundary, add deterministic tests, and produce exact-candidate runtime proof before claiming enforcement.
+
+<!-- BEGIN GENERATED REPEATED-ERROR RULES -->
+## Repeated-error rules (generated)
+
+Generated from `memory/repeat_errors.json`; do not edit by hand. Each rule applies only to its named project.
+These rules add checks. They never expand scope, budget, retries, permissions or approval.
+
+No repeated errors are recorded.
+
+<!-- END GENERATED REPEATED-ERROR RULES -->
