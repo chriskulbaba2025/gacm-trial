@@ -61,6 +61,31 @@ def independent_approval_matches(reviews: Iterable[Mapping[str, object]], head_s
     )
 
 
+def owner_approved_run(approvals: Iterable[Mapping[str, object]], owner: str, environment: str = "owner-approval") -> bool:
+    """True when GitHub recorded the owner's approval of this run's environment gate."""
+    return any(
+        (approval.get("user") or {}).get("login") == owner
+        and approval.get("state") == "approved"
+        and any(item.get("name") == environment for item in approval.get("environments") or [])
+        for approval in approvals
+    )
+
+
+def autonomy_verdict(risk_result: str, needs_owner: str, gate_result: str, approvals: Iterable[Mapping[str, object]], owner: str) -> str | None:
+    """Return None to pass, otherwise the reason to fail.
+
+    A released gate is not enough: GitHub creates a missing environment without any
+    reviewers, so the recorded approval is checked as well.
+    """
+    if risk_result != "success" or needs_owner not in {"true", "false"}:
+        return "RISK_NOT_CLASSIFIED"
+    if needs_owner == "false":
+        return None
+    if gate_result != "success":
+        return "OWNER_APPROVAL_REJECTED_OR_FAILED"
+    return None if owner_approved_run(approvals, owner) else "OWNER_APPROVAL_NOT_RECORDED"
+
+
 def recommend(level: int, stats: Mapping[str, Mapping[str, object]]) -> str:
     low = stats.get("low", {})
     medium = stats.get("medium", {})
