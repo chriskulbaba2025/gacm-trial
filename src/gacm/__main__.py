@@ -5,9 +5,31 @@ import json
 from pathlib import Path
 
 from .gate.core import postcheck, preflight, tranche_id_for_range
+from .learning import repeat_errors
 from .metrics.guard import compare
 from .metrics.report import load_fixture, render_report
 from .metrics.run_record import build_record, write_record
+
+
+def learn_main(root: Path, args: argparse.Namespace) -> int:
+    if args.learn_command == "check":
+        verdict = repeat_errors.check(root, args.base)
+        print(json.dumps(verdict, sort_keys=True))
+        return 0 if verdict["status"] == "PASS" else 1
+    try:
+        ledger = repeat_errors.load(root)
+        if args.learn_command == "ingest":
+            recorded = repeat_errors.ingest(ledger, args.project, Path(args.evidence))
+        else:
+            repeat_errors.resolve(ledger, args.id, args.root_cause, args.prevention, args.check)
+            recorded = [args.id]
+        repeat_errors.save(root, ledger)
+    except (OSError, ValueError) as error:
+        print(json.dumps({"status": "HOLD", "reasons": [str(error)]}, sort_keys=True))
+        return 1
+    required = [k for k, e in sorted(ledger["errors"].items()) if repeat_errors.status(e) == "ACTION_REQUIRED"]
+    print(json.dumps({"status": "ACTION_REQUIRED" if required else "PASS", "recorded": recorded, "action_required": required}, sort_keys=True))
+    return 2 if required else 0
 
 
 def main() -> int:
@@ -32,8 +54,20 @@ def main() -> int:
     guard = sub.add_parser("guard")
     guard.add_argument("--base", required=True)
     guard.add_argument("--head", required=True)
+    learn = sub.add_parser("learn", help="turn repeated errors into memory and process rules")
+    learning = learn.add_subparsers(dest="learn_command", required=True)
+    ingest = learning.add_parser("ingest", help="read controller failure evidence")
+    ingest.add_argument("--project", required=True)
+    ingest.add_argument("--evidence", required=True)
+    resolve = learning.add_parser("resolve", help="record the diagnosed cause and prevention")
+    for option in ("--id", "--root-cause", "--prevention", "--check"):
+        resolve.add_argument(option, required=True)
+    learn_check = learning.add_parser("check", help="fail while a repeated error is unresolved")
+    learn_check.add_argument("--base")
     args = parser.parse_args()
     root = str(Path.cwd())
+    if args.command == "learn":
+        return learn_main(Path(root), args)
     if args.command == "record":
         destination = Path(args.out or Path(root, "runs", f"{args.tranche}.json"))
         write_record(destination, build_record(args.tranche, {"token_budget": "UNAVAILABLE", "tokens_used": "UNAVAILABLE"}, args.result))

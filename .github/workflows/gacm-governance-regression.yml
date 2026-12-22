@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -29,3 +31,11 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+      - name: Enforce repeated-error learning
+        env:
+          PYTHONPATH: src
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # A newly created branch has no previous commit to compare with.
+          if [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then BASE_SHA=""; fi
+          python -m gacm learn check --base "$BASE_SHA"
