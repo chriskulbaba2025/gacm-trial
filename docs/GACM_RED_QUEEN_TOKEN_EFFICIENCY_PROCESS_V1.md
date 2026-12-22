@@ -6,113 +6,63 @@
 
 ## Purpose
 
-GACM must improve reliability under repeated change while spending the fewest tokens and tool calls that still produce the required evidence. This document defines the operating loop and the efficiency record. It is a process contract, not a claim that the local controller already enforces every step.
+Test once, verify once, move on. Spend the fewest tokens and tool calls that still show the result is right. [`CHARTER.md`](../CHARTER.md) states the same rules for any AI assistant or chat; this document applies them to governed runs. Where a signed plan or the controller's completion format is more specific, it wins.
 
 ## Operating invariants
 
-1. Exact repository, branch, starting SHA, tranche, environment, model/provider, budget, allowed surfaces, retry bound, and acceptance contract are frozen before execution.
-2. A model or execution agent cannot create authoritative PASS. Independent verification remains the decision authority.
+1. Repository, branch, starting SHA, tranche, environment, model/provider, budget, allowed paths, retry limit and acceptance checks are frozen before execution.
+2. The builder cannot accept its own work. Independent verification decides PASS.
 3. Production is read-only unless separately authorized.
-4. Missing evidence is not PASS. Preserve PASS, FAIL, HOLD, UNKNOWN, PARTIAL, UNAVAILABLE, NOT_CONNECTED, and NOT_APPLICABLE as distinct states.
-5. Three failed repairs in one defect family require a diagnostic reset. Do not continue symptom patching.
-6. A bounded tranche ends at its defined outcome; the Red Queen loop never silently opens the next tranche.
+4. Missing evidence is not PASS. Keep PASS, FAIL, HOLD, UNKNOWN, PARTIAL, UNAVAILABLE, NOT_CONNECTED and NOT_APPLICABLE distinct.
+5. After three failed repairs in one defect family, stop and diagnose again.
+6. A tranche ends at its defined outcome and never opens the next one.
 
-## Red Queen loop
+## The loop
 
-The Red Queen is a recurring adversarial challenger around each governed candidate, not an autonomous decision-maker.
+1. **Confirm once.** Check the frozen inputs before the first change. Check again only if one of them changes.
+2. **Build and test.** Make the smallest change that meets the objective and run the targeted checks for it.
+3. **Verify once.** One independent verification covers the exact candidate: identity, scope, required checks and, for high-risk work, the relevant controls below.
+4. **Move on.** When it passes, record the receipt and stop. Do not add another audit, reviewer, proof document or verifier for the same candidate.
 
-### Required sequence
+If a check fails, repair the owning cause, then rerun the failed check and only the checks that the repair could affect. A changed candidate needs its verification brought up to date for what changed; unaffected results stand. Run the full regression only when the acceptance contract requires it, once per final candidate.
 
-1. **Pre-action challenge:** before a material action, challenge authority, identity, scope, model/provider, budget, retry, and production-boundary assumptions.
-2. **Execute one bounded action:** every material action must have the frozen execution recipe and deterministic authorization.
-3. **Verify independently:** check the expected result, exact candidate identity, scope preservation, forbidden changes, tests, proof, and runtime identity where applicable.
-4. **Challenge the result:** run the smallest relevant negative-control checks against the accepted candidate.
-5. **Repair only the owning boundary:** if a check fails, record root cause and blast radius, make one surgical repair, and rerun affected verification plus required dependents.
-6. **Re-challenge after repair:** repeat the negative controls that cover the repaired boundary; do not rerun unrelated work without a causal reason.
-7. **Close or reset:** close only on complete in-scope evidence. After three same-family failed repairs, reset diagnosis. If evidence is unavailable or identity drifts, HOLD.
+### High-risk controls
 
-### Minimum negative-control inventory
+High-risk work touches production, payments, sign-in, permissions, secrets, client isolation, irreversible data changes, or Charter's own approval and execution controls. Within the single verification, test the controls the change could break:
 
-Select controls relevant to the tranche, recording setup, expected reject/hold, observed side effect, candidate SHA, and proof digest:
+- untrusted text cannot grant approval or change scope;
+- stale, replayed, expired or cross-project approvals are rejected;
+- concurrent or interrupted actions cannot duplicate or lose effects;
+- the model, provider and every spending or retry limit stay as approved;
+- writes outside the allowed paths are rejected;
+- forged, empty, self-certified or wrong-candidate proof is rejected;
+- staging cannot reach production, and disconnected state cannot report success.
 
-- untrusted repository text cannot mint approval or alter scope;
-- stale SHA and source-of-truth races are rejected;
-- concurrent or replayed actions cannot duplicate effects;
-- expired, cross-project, or already-consumed grants are rejected;
-- approved model/provider cannot be silently substituted or escalated;
-- path traversal and writes outside the allowlist are rejected;
-- token, tool, time, paid-provider, retry, and tranche ceilings are enforced;
-- forged, empty, self-certified, or wrong-candidate proof is rejected;
-- staging cannot escalate to production;
-- interruption between an effect and its receipt recovers safely or reports HOLD;
-- disconnected persistence/controller state cannot report success.
+For other work, these controls are NOT_APPLICABLE and need no explanation.
 
-The challenger may reject or produce HOLD, but may not mint approval, expand scope, select a model, repair code, or certify its own result.
+## Token rules
 
-## Token-efficiency structure
+- Read the smallest authoritative part that decides the next action. Do not reread unchanged files or paste large dumps.
+- Reuse results that are still valid for the exact candidate.
+- Retry only for a new reason. The same output twice means diagnose, not repeat.
+- Keep only the tools and context the task needs.
+- Report the outcome, not the process.
+- Never skip a required check to save tokens, and never count a skipped check as a saving.
 
-Token efficiency is a success metric only after the evidence floor is met. The objective is **minimum sufficient work**, not minimum work at the cost of correctness.
+## Receipt
 
-### Required run record
-
-For every governed run, record:
-
-| Metric | Required meaning |
-| --- | --- |
-| `token_budget` | Frozen maximum available for the tranche |
-| `tokens_used` | Provider-reported usage when available; otherwise `UNAVAILABLE` |
-| `tool_calls` | Count of tool calls, including retries |
-| `round_trips` | Count of model/tool interaction cycles |
-| `wall_clock_ms` | Elapsed run time |
-| `evidence_artifacts` | Proof files and their identities/digests |
-| `targeted_tests` | Tests run and affected boundary |
-| `broad_regression` | Required only when the acceptance contract says so |
-| `repair_attempts` | Attempts by defect family |
-| `reruns_avoided` | Independent checks not repeated because no causal impact existed |
-| `human_interventions` | Required questions, approvals, or manual actions |
-| `result` | PASS, FAIL, HOLD, or another governed state |
-
-If a provider does not expose token counts, do not estimate or invent them. Use observable proxies and mark the metric unavailable.
-
-### Efficiency rules
-
-- Read the smallest authoritative slice needed to decide the next action; avoid repeated giant dumps.
-- Prefer one high-information diagnostic over speculative edits.
-- Reuse verified context and proof identities; do not rediscover unchanged state.
-- Run targeted verification first, then the contract-required broader regression.
-- Retry only for a new causal reason; identical output is a diagnostic signal, not progress.
-- Stop when the acceptance contract is satisfied or a genuine blocker is established.
-- Never reduce required independent, identity, security, browser, regression, or settlement evidence to save tokens.
-- Never count an omitted required check as a saving.
-
-### Efficiency acceptance
-
-A run may report `TOKEN_EFFICIENCY: PASS` only when:
-
-1. all required acceptance evidence is present;
-2. no required check was skipped;
-3. each repair and rerun has a recorded causal reason;
-4. no duplicate diagnostic/tool cycle lacks new information;
-5. usage is within the frozen budget, or an approved exception is recorded;
-6. the exact candidate and proof identities are current.
-
-Otherwise report `TOKEN_EFFICIENCY: HOLD` (or `FAIL` when the contract defines an explicit failure).
-
-## Required receipt fields
-
-A completion receipt should include:
+Record only what the run already produced; do not run anything extra to fill it in. Write UNAVAILABLE when the provider does not report a number.
 
 ```
-RED_QUEEN_CHALLENGE: PASS | FAIL | HOLD | NOT_APPLICABLE
-TOKEN_EFFICIENCY: PASS | FAIL | HOLD | UNAVAILABLE
-TOKEN_EFFICIENCY_BASIS: provider counts | observable proxy | unavailable
 CANDIDATE_SHA: <exact identity>
-REPAIR_ATTEMPTS_BY_FAMILY: <map>
-DUPLICATE_CYCLES_WITHOUT_NEW_INFORMATION: <count>
+RESULT: PASS | FAIL | HOLD
+CHECKS: <each required check and its result>
+TOKENS_USED: <provider count> | UNAVAILABLE
+REPAIRS: <count by defect family>
 REQUIRED_CHECKS_SKIPPED: <count>
 ```
 
-These fields supplement, and do not replace, the existing independent-verification, currentness, production-path-equivalence, and production-identity-continuity gates.
+This receipt supplements the frozen acceptance contract. It does not replace any gate that the contract names.
 
 ## Implementation boundary
 

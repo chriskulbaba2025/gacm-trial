@@ -3,6 +3,10 @@
 **Primary governance repository:** `chriskulbaba2025/gacm-trial`
 **Authoritative branch for consolidated source:** `main`. Always resolve its live HEAD before work; branch names and this README are not immutable source identity.
 
+## Use Charter with any AI assistant
+
+[`CHARTER.md`](CHARTER.md) is the short, self-contained version. Paste it into a chat, or save it as the instruction file your coding tool loads. The rest of this repository is for governed runs through the controller.
+
 ## Read first
 
 1. [`CURRENT_STATE.md`](CURRENT_STATE.md) — latest accepted boundary and status, followed by preserved historical records.
@@ -11,7 +15,7 @@
 4. [`docs/GACM_CROSS_PROJECT_CURRENTNESS_RECONCILIATION_2026-10-31.md`](docs/GACM_CROSS_PROJECT_CURRENTNESS_RECONCILIATION_2026-10-31.md) — dated index of recent Falardeau, GSC, PRYSM, VANTAGE and related project lessons; verify each project's current repository instead of treating the snapshot as current authority.
 5. [`docs/GACM_AUTONOMOUS_TRANCHE_DESIGN_HANDOFF_2026-10-27.md`](docs/GACM_AUTONOMOUS_TRANCHE_DESIGN_HANDOFF_2026-10-27.md) — proposed bounded sequential execution, not approved or implemented runtime.
 6. [`docs/GACM_RED_QUEEN_CHALLENGE_REVIEW_2026-10-31.md`](docs/GACM_RED_QUEEN_CHALLENGE_REVIEW_2026-10-31.md) — external adversarial findings and proposed recurring challenger, **not validated controller enforcement**.
-7. [`docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md`](docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md) — bounded challenger loop and token-efficiency receipt contract; additive process proposal, not proof of controller enforcement.
+7. [`docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md`](docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md) — test once, verify once, move on: the loop, high-risk controls and receipt for governed runs; not proof of controller enforcement.
 
 ## Measured autonomy
 
@@ -38,7 +42,7 @@ MA-3 provides recommendation-only risk classes and autonomy levels. `GACM_AUTONO
 - Default external Codex model **preference** is `gpt-5.6-luna` Medium unless the specific tranche says otherwise. Never silently switch, escalate, spawn parallel agents or incur additional provider charges.
 - Resolve the real authoritative project files and actual runtime before action. Diagnose owning root cause and blast radius; use read-only solution discovery before custom implementation.
 - Generic owning-boundary repairs only; no fixture-target shortcuts, speculative proof, or invented acceptance. Reset diagnosis after three failed repairs in a defect family.
-- Targeted tests during repair, then required wider regression and independent exact-candidate proof. Real browser/live acceptance is a separate gate where required.
+- Targeted tests during repair, then the required wider regression and one independent verification of the exact candidate. Do not add further audits once it passes. Real browser/live acceptance is a separate gate where required.
 - **Production read-only** without explicit authorization. No implied publishing, deployment, data writes, credential substitution, model routing or protected-branch mutation.
 - Distinguish PASS / FAIL / HOLD from UNKNOWN / PARTIAL / UNAVAILABLE / NOT_CONNECTED / NOT_APPLICABLE. Lack of evidence is not a negative observation.
 
