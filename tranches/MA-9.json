@@ -1,0 +1,33 @@
+{
+  "tranche_id": "MA-9",
+  "objective": "Record the prospective exact Sol Medium exception for explicitly approved zero-external-spend native local controller maintenance.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "b02209a27d3b5dc75466223260c60d26934a9297",
+  "model": "human-maintainer",
+  "allowed_paths": [
+    "README.md",
+    "tranches/MA-9.json"
+  ],
+  "forbidden_paths": [
+    "AGENTS.md",
+    "CURRENT_STATE.md",
+    "CHARTER.md",
+    "docs/**",
+    "policy/**",
+    "schemas/**",
+    "src/**",
+    "tests/**",
+    ".github/**",
+    "memory/**"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "Human bootstrap with review artifacts prepared by Codex; US$0 external provider spend; no model execution",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high"
+}
