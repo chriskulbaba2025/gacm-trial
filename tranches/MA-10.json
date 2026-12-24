@@ -1,0 +1,34 @@
+{
+    "tranche_id":  "MA-10",
+    "objective":  "Apply the owner-approved Charter feasibility, evidence and continuation rules to CHARTER.md prospectively.",
+    "repository":  "chriskulbaba2025/gacm-trial",
+    "base_branch":  "main",
+    "start_sha":  "b238c8c7fb89e4c5caacae91957e222402a6646e",
+    "model":  "human-maintainer",
+    "allowed_paths":  [
+                          "CHARTER.md",
+                          "tranches/MA-10.json"
+                      ],
+    "forbidden_paths":  [
+                            "AGENTS.md",
+                            "CURRENT_STATE.md",
+                            "README.md",
+                            "tranches/MA-9.json",
+                            "docs/**",
+                            "policy/**",
+                            "schemas/**",
+                            "src/**",
+                            "tests/**",
+                            ".github/**",
+                            "memory/**"
+                        ],
+    "required_checks":  [
+                            "gacm-gate",
+                            "governance-regression",
+                            "gacm-autonomy"
+                        ],
+    "retry_limit":  1,
+    "budget":  "Human maintenance with Codex review artifacts; US$0 external provider spend; no model execution",
+    "approver":  "@chriskulbaba2025",
+    "declared_risk_class":  "high"
+}
