@@ -50,7 +50,7 @@ Keep up to ten short facts that cost time to find. Count confirming sessions. Tr
 
 Keep one current checkpoint with source, candidate, authority, checks, accepted receipts, unresolved effects, spending and next action. Preserve history and retire stale instructions. Invalidate evidence only when changes or governing rules require it.
 
-Verify the live recovery deployment independently of branch history. Require independent qualification and owner signature for one exact build, measured credit and residual risk. Stop on unknown effects. Otherwise preserve zero spending.
+Independently verify production routing, recovery deployment and credit coverage regardless of branch. Require owner signature accepting residual metering risk for one exact build. Otherwise spend nothing. Stop on unknown effects.
 
 ## 6. Finish briefly
 
