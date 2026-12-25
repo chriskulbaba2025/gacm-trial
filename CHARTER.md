@@ -50,7 +50,7 @@ Keep up to ten short facts that cost time to find. Count confirming sessions. Tr
 
 Keep one current checkpoint with source, candidate, authority, checks, accepted receipts, unresolved effects, spending and next action. Preserve history and retire stale instructions. Invalidate evidence only when changes or governing rules require it.
 
-For linked hosting, distinguish the live production deployment from the head of the publishing branch. A promoted deployment may be the correct recovery target. Use shared native admission in docs/SHARED_MAINTENANCE.md. An owner may sign one exact build against measured existing capacity with explicitly accepted residual metering risk. This never proves zero cost. Keep ordinary zero-spend restrictions, mandatory owner signatures, independent qualification, and unknown-effect stops.
+Verify the live recovery deployment independently of branch history. Require independent qualification and owner signature for one exact build, measured credit and residual risk. Stop on unknown effects. Otherwise preserve zero spending.
 
 ## 6. Finish briefly
 
