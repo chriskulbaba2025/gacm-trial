@@ -44,13 +44,13 @@ Treat a confirmed Charter defect as shared on its first occurrence, wherever it 
 
 Add a permanent regression using different applications and a denial case. Carry the rule into the shared instructions and check it on the real execution path. A local patch is partial. Record the approved source, active release and rollout status per affected installation, including targets still pending. Reopen the same lesson on recurrence.
 
-Before preparing a batch, compare the published and installed governance identities. Resolve drift once through authorized shared maintenance. Keep existing grants immutable. For production, plan a separate exact release decision with independent evidence, owner authorization, target identity, rollback and final readback. Local batch signatures can never authorize publication. Before planning a hosted release, use the provider's complete project and deployment observations to identify the actual Git link, production branch, current hosted artifact and prior deployment. Omission in a summary is not evidence of absence. A GitHub ref change is not hosted acceptance or equivalent rollback.
+Before preparing a batch, compare the published and installed governance identities. Resolve drift once through authorized shared maintenance. Keep existing grants immutable. For production, plan a separate exact release decision with independent evidence, owner authorization, target identity, rollback and final readback. Local batch signatures can never authorize publication. Before hosted release, use complete provider readbacks to identify the actual Git link, production branch, current hosted artifact and prior deployment. Omission in a summary is not evidence of absence. A GitHub ref change is not hosted acceptance or equivalent rollback.
 
 Keep up to ten short facts that cost time to find. Count confirming sessions. Treat hints as provisional until three sessions confirm it. Remove incorrect facts. Never note secrets. Suggest disabling tools unused for five sessions, except basic reading, editing and running tools. I decide.
 
 Keep one current checkpoint with source, candidate, authority, checks, accepted receipts, unresolved effects, spending and next action. Preserve history and retire stale instructions. Invalidate evidence only when changes or governing rules require it.
 
-Independently verify production routing, recovery deployment and credit coverage regardless of branch. Require owner signature accepting residual metering risk for one exact build. Otherwise spend nothing. Stop on unknown effects.
+Always require owner signature, even at zero spend. Independently verify routing, recovery deployment and credit coverage. Default to zero spend. Require signed acceptance of residual metering risk for one exact build. Stop on unknown effects.
 
 ## 6. Finish briefly
 
