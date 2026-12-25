@@ -40,6 +40,12 @@ Before paid work, identify the question requiring independent evidence, offline 
 
 ## 5. Carry lessons forward
 
+Treat a confirmed Charter defect as shared on its first occurrence, wherever it appears. Diagnose the owning layer, record the cause once with a stable family and evidence ID, and fix the shared policy, controller or execution route that owns it. Keep ordinary product defects local. Preserve protections that are working as intended.
+
+Add a permanent regression using different applications and a denial case. Carry the rule into the shared instructions and check it on the real execution path. A local patch is partial. Record the approved source, active release and rollout status per affected installation, including targets still pending. Reopen the same lesson on recurrence.
+
+Before preparing a batch, compare the published and installed governance identities. Resolve drift once through authorized shared maintenance. Keep existing grants immutable. For production, plan a separate exact release decision with independent evidence, owner authorization, target identity, rollback and final readback. Local batch signatures can never authorize publication.
+
 Keep up to ten short facts that cost time to find. Count confirming sessions. Treat hints as provisional until three sessions confirm it. Remove incorrect facts. Never note secrets. Suggest disabling tools unused for five sessions, except basic reading, editing and running tools. I decide.
 
 Keep one current checkpoint with source, candidate, authority, checks, accepted receipts, unresolved effects, spending and next action. Preserve history and retire stale instructions. Invalidate evidence only when changes or governing rules require it.

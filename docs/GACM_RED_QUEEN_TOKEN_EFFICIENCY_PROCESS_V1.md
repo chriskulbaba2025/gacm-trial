@@ -76,12 +76,30 @@ This receipt supplements the frozen acceptance contract. It does not replace any
 
 This document provides an additive operating contract. It does not assert that `gacm-controller` currently enforces these controls. A future controller-boundary tranche must inspect the actual controller, map each field and negative control to an owning implementation boundary, add deterministic tests, and produce exact-candidate runtime proof before claiming enforcement.
 
+## Shared maintenance and production
+
+On a confirmed shared constraint, use the Charter-wide learning rule immediately. Record a stable cause family and the digest of a redacted observation with the existing learn command. Include new applications automatically. Keep a distinct release decision separate from local execution. Follow docs/SHARED_MAINTENANCE.md.
+
 <!-- BEGIN GENERATED REPEATED-ERROR RULES -->
 ## Repeated-error rules (generated)
 
-Generated from `memory/repeat_errors.json`; do not edit by hand. Each rule applies only to its named project.
+Generated from `memory/repeat_errors.json`; do not edit by hand. Rules marked charter-global apply to every project. Other rules stay local.
 These rules add checks. They never expand scope, budget, retries, permissions or approval.
 
-No repeated errors are recorded.
+### RE-6d804353b3e7 | charter-global | PROTECTED_GOVERNANCE_DRIFT
+
+Seen 1 times. Status: GUARDED.
+
+- Root cause: Published governance advanced while the shared installed snapshot retained the earlier identity.
+- Always: After each governance publication reconcile all affected installations through exclusive maintenance, confirm native readback and preserve signed work.
+- Required check: tests/test_shared_maintenance.py SharedMaintenance.test_snapshot
+
+### RE-f55f6895cdd5 | charter-global | LOCAL_ONLY_RELEASE_BOUNDARY
+
+Seen 1 times. Status: GUARDED.
+
+- Root cause: A local signed batch was being planned as the production publisher despite its explicit local-only authority.
+- Always: Before signing, identify the separate owner-authorized release adapter and rollback path. Keep local execution flags false and refuse an unbound release.
+- Required check: tests/test_shared_maintenance.py ReleaseReview and controller src/production-admission-selftest.ts
 
 <!-- END GENERATED REPEATED-ERROR RULES -->

@@ -1,4 +1,37 @@
 {
-  "errors": {},
+  "errors": {
+    "RE-6d804353b3e7": {
+      "fingerprint": "6d804353b3e7ac2933602f67b41383082d2f025efba603c44ffab0be70027eb2",
+      "label": "PROTECTED_GOVERNANCE_DRIFT",
+      "lessons": [
+        {
+          "after_occurrences": 1,
+          "check": "tests/test_shared_maintenance.py SharedMaintenance.test_snapshot",
+          "prevention": "After each governance publication reconcile all affected installations through exclusive maintenance, confirm native readback and preserve signed work.",
+          "root_cause": "Published governance advanced while the shared installed snapshot retained the earlier identity."
+        }
+      ],
+      "occurrences": [
+        "0a1db0561367309273e8f4e977f406f9c423a993f5c526e2ba00b863d4d46926"
+      ],
+      "project": "charter-global"
+    },
+    "RE-f55f6895cdd5": {
+      "fingerprint": "f55f6895cdd57690703467b1a9614ff11d8038fd164143fcaabc83beeb7d5cf2",
+      "label": "LOCAL_ONLY_RELEASE_BOUNDARY",
+      "lessons": [
+        {
+          "after_occurrences": 1,
+          "check": "tests/test_shared_maintenance.py ReleaseReview and controller src/production-admission-selftest.ts",
+          "prevention": "Before signing, identify the separate owner-authorized release adapter and rollback path. Keep local execution flags false and refuse an unbound release.",
+          "root_cause": "A local signed batch was being planned as the production publisher despite its explicit local-only authority."
+        }
+      ],
+      "occurrences": [
+        "eb8389ed90688fc7bf58a830f611e9fb4b83818e0d9fa7771e3d1b12abe3aaf1"
+      ],
+      "project": "charter-global"
+    }
+  },
   "schema": "GACM_REPEAT_ERROR_LEDGER_V1"
 }

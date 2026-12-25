@@ -18,7 +18,10 @@ def learn_main(root: Path, args: argparse.Namespace) -> int:
         return 0 if verdict["status"] == "PASS" else 1
     try:
         ledger = repeat_errors.load(root)
-        if args.learn_command == "ingest":
+        if args.learn_command == "shared":
+            error_id, added = repeat_errors.shared_constraint(ledger, args.family, args.evidence_sha256)
+            recorded = [error_id] if added else []
+        elif args.learn_command == "ingest":
             recorded = repeat_errors.ingest(ledger, args.project, Path(args.evidence))
         else:
             repeat_errors.resolve(ledger, args.id, args.root_cause, args.prevention, args.check)
@@ -59,12 +62,23 @@ def main() -> int:
     ingest = learning.add_parser("ingest", help="read controller failure evidence")
     ingest.add_argument("--project", required=True)
     ingest.add_argument("--evidence", required=True)
+    shared = learning.add_parser("shared", help="record a confirmed Charter-wide constraint by cause and receipt digest")
+    shared.add_argument("--family", required=True)
+    shared.add_argument("--evidence-sha256", required=True)
     resolve = learning.add_parser("resolve", help="record the diagnosed cause and prevention")
     for option in ("--id", "--root-cause", "--prevention", "--check"):
         resolve.add_argument(option, required=True)
     learn_check = learning.add_parser("check", help="fail while a repeated error is unresolved")
     learn_check.add_argument("--base")
+    review = sub.add_parser("release-review", help="check a production handoff without executing or granting authority")
+    review.add_argument("--evidence", required=True)
+    review.add_argument("--observed", required=True)
     args = parser.parse_args()
+    if args.command == "release-review":
+        from .promotion.production import review_files
+        result = review_files(Path(args.evidence), Path(args.observed))
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result["status"] == "READY_FOR_OWNER" else 1
     root = str(Path.cwd())
     if args.command == "learn":
         return learn_main(Path(root), args)

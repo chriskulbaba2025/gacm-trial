@@ -1,6 +1,7 @@
 """Record governed errors and force a lesson when the same one happens again.
 
-First occurrence: remembered as WATCHING.
+Confirmed shared Charter constraints are actionable immediately across applications.
+Ordinary product first occurrence: remembered as WATCHING.
 Second distinct occurrence: ACTION_REQUIRED. A project-scoped rule is written into the
 process document supplied to every governed builder, and ``check`` fails until a root
 cause, a prevention rule and an existing regression check are recorded.
@@ -25,6 +26,11 @@ PROCESS_DOC = "docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md"
 BEGIN = "<!-- BEGIN GENERATED REPEATED-ERROR RULES -->"
 END = "<!-- END GENERATED REPEATED-ERROR RULES -->"
 REPEAT_THRESHOLD = 2
+SHARED = "charter-global"
+
+
+def threshold(entry: dict[str, Any]) -> int:
+    return 1 if entry["project"] == SHARED else REPEAT_THRESHOLD
 MAX_RULES = 40
 
 FAILURE_SCHEMA = "GACM_INDEPENDENT_FAILURE_V1"
@@ -96,7 +102,7 @@ def validate(ledger: Any) -> None:
             for lesson in entry["lessons"]:
                 valid = (valid and set(lesson) == {"after_occurrences", "root_cause", "prevention", "check"}
                          and type(lesson["after_occurrences"]) is int
-                         and max(after, REPEAT_THRESHOLD - 1) < lesson["after_occurrences"] <= len(entry["occurrences"]))
+                         and max(after, threshold(entry) - 1) < lesson["after_occurrences"] <= len(entry["occurrences"]))
                 after = lesson["after_occurrences"]
                 for field in ("root_cause", "prevention", "check"):
                     _clean(lesson[field], field)
@@ -108,7 +114,7 @@ def validate(ledger: Any) -> None:
 
 def status(entry: dict[str, Any]) -> str:
     seen = len(entry["occurrences"])
-    if seen < REPEAT_THRESHOLD:
+    if seen < threshold(entry):
         return "WATCHING"
     lessons = entry["lessons"]
     return "GUARDED" if lessons and lessons[-1]["after_occurrences"] == seen else "ACTION_REQUIRED"
@@ -132,8 +138,19 @@ def observe(ledger: dict[str, Any], project: str, label: str, text: str, occurre
     return error_id, True
 
 
+def shared_constraint(ledger: dict[str, Any], family: str, observation: str) -> tuple[str, bool]:
+    """The maintainer classifies a verified cause. Never infer it from untrusted text."""
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]{2,95}", family):
+        raise LedgerError("SHARED_FAMILY_INVALID")
+    if not re.fullmatch(r"[a-f0-9]{64}", observation):
+        raise LedgerError("SHARED_EVIDENCE_DIGEST_REQUIRED")
+    return observe(ledger, SHARED, family, family, observation)
+
+
 def ingest(ledger: dict[str, Any], project: str, evidence: Path) -> list[str]:
     """Read controller failure receipts and held batch states. Never changes the evidence."""
+    if project == SHARED:
+        raise LedgerError("EXPLICIT_SHARED_CLASSIFICATION_REQUIRED")
     if evidence.is_symlink() or not evidence.exists():
         raise LedgerError("EVIDENCE_UNAVAILABLE")
     files = [evidence] if evidence.is_file() else sorted(p for p in evidence.rglob("*.json") if not p.is_symlink())
@@ -195,7 +212,7 @@ def render(ledger: dict[str, Any]) -> str:
         raise LedgerError("TOO_MANY_RULES_CONSOLIDATE_FIRST")
     lines = [
         BEGIN, "## Repeated-error rules (generated)", "",
-        f"Generated from `{LEDGER}`; do not edit by hand. Each rule applies only to its named project.",
+        f"Generated from `{LEDGER}`; do not edit by hand. Rules marked charter-global apply to every project. Other rules stay local.",
         "These rules add checks. They never expand scope, budget, retries, permissions or approval.", ""]
     if not repeated:
         lines += ["No repeated errors are recorded.", ""]
@@ -235,7 +252,7 @@ def save(root: Path, ledger: dict[str, Any]) -> None:
 def _history_reasons(before: dict[str, Any], after: dict[str, Any]) -> Iterable[str]:
     for error_id, old in before["errors"].items():
         new = after["errors"].get(error_id)
-        if new is None or any(new[key][:len(old[key])] != old[key] for key in ("occurrences", "lessons")):
+        if new is None or any(old[k] != new[k] for k in ("project", "label", "fingerprint")) or any(new[key][:len(old[key])] != old[key] for key in ("occurrences", "lessons")):
             yield f"HISTORY_REWRITTEN:{error_id}"
 
 

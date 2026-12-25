@@ -1,0 +1,37 @@
+{
+  "tranche_id": "MA-11",
+  "objective": "Fix confirmed Charter constraints once across applications. Prepare shared snapshot synchronization and exact production handoff while keeping signed local batches local.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "d684f286c9206cbad0ee9fb29edd7a8caa63b469",
+  "model": "owner-maintained",
+  "allowed_paths": [
+    "CHARTER.md",
+    "tranches/MA-11.json",
+    "src/gacm/__main__.py",
+    "src/gacm/governance/snapshot.py",
+    "src/gacm/learning/repeat_errors.py",
+    "src/gacm/promotion/production.py",
+    "docs/SHARED_MAINTENANCE.md",
+    "docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md",
+    "memory/repeat_errors.json",
+    "tests/test_shared_maintenance.py"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "policy/**",
+    "schemas/**",
+    "tranches/MA-10.json",
+    "README.md",
+    "CURRENT_STATE.md"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "US$0 additional provider spend. No product execution, release or standing permission.",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high"
+}
