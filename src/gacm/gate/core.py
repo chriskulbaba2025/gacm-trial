@@ -81,13 +81,31 @@ def preflight(root: str, spec: dict[str, object]) -> Verdict:
         reasons.append("DIRTY_WORKTREE")
     if _git(root, "rev-parse", "HEAD") != spec["start_sha"]:
         reasons.append("START_SHA_MISMATCH")
-    if _git(root, "branch", "--show-current") != "gacm/ma-1a":
+    contract = spec.get("source_contract")
+    if not isinstance(contract, dict) or contract.get("version") != 1:
+        return Verdict("FAIL", (*reasons, "SOURCE_CONTRACT_REQUIRED"))
+    if _git(root, "remote", "get-url", "origin").removesuffix(".git") != "https://github.com/" + spec["repository"]:
+        reasons.append("REPOSITORY_MISMATCH")
+    branch = contract.get("work_branch")
+    if not isinstance(branch, str) or not branch.startswith("gacm/") or branch == spec["base_branch"]:
+        reasons.append("INVALID_WORK_BRANCH")
+    if not branch or _git(root, "branch", "--show-current") != branch:
         reasons.append("BRANCH_MISMATCH")
     return Verdict("PASS" if not reasons else "FAIL", tuple(reasons))
 
 
 def postcheck(root: str, base: str, head: str, spec: dict[str, object]) -> Verdict:
     reasons: list[str] = []
+    contract = spec.get("source_contract")
+    if contract is not None:
+        if not isinstance(contract, dict) or contract.get("version") != 1:
+            return Verdict("FAIL", ("SOURCE_CONTRACT_INVALID",))
+        if _git(root, "rev-parse", base) != spec["start_sha"]:
+            reasons.append("BASE_DRIFT")
+        if _git(root, "rev-parse", head) == spec["start_sha"]:
+            reasons.append("EMPTY_CANDIDATE")
+        if _git(root, "remote", "get-url", "origin").removesuffix(".git") != "https://github.com/" + spec["repository"]:
+            reasons.append("REPOSITORY_MISMATCH")
     merge_base = _git(root, "merge-base", base, head)
     if subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", spec["start_sha"], head]).returncode:
         reasons.append("STALE_START")
@@ -124,3 +142,15 @@ def postcheck(root: str, base: str, head: str, spec: dict[str, object]) -> Verdi
     if reasons == ["NOT_A_TRANCHE"]:
         return Verdict("NOT_A_TRANCHE", tuple(reasons))
     return Verdict("PASS" if not reasons else "FAIL", tuple(reasons))
+
+def reviewed_candidate(root: str, base: str, head: str, spec: dict[str, object]) -> Verdict:
+    """Qualify a clean local descendant without treating it as an untouched start."""
+    if not spec.get("source_contract"):
+        return Verdict("FAIL", ("SOURCE_CONTRACT_REQUIRED",))
+    if _git(root, "status", "--porcelain"):
+        return Verdict("FAIL", ("DIRTY_WORKTREE",))
+    if _git(root, "rev-parse", "HEAD") != head or _git(root, "rev-parse", base) != base:
+        return Verdict("FAIL", ("PINNED_REVISIONS_REQUIRED",))
+    if _git(root, "branch", "--show-current") != spec["source_contract"]["work_branch"]:
+        return Verdict("FAIL", ("BRANCH_MISMATCH",))
+    return postcheck(root, base, head, spec)

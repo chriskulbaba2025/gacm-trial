@@ -86,6 +86,14 @@ On a confirmed shared constraint, use the Charter-wide learning rule immediately
 Generated from `memory/repeat_errors.json`; do not edit by hand. Rules marked charter-global apply to every project. Other rules stay local.
 These rules add checks. They never expand scope, budget, retries, permissions or approval.
 
+### RE-58c7e24db53d | charter-global | LINKED_HOSTED_DECISION_GAP
+
+Seen 1 times. Status: GUARDED.
+
+- Root cause: The Git approval lacked an independently bound hosted recovery artifact and metered envelope when a promoted deployment differed from the publishing ref.
+- Always: Bind exact hosted prior, operator evidence, single conditional build and owner risk decision at native admission. Preserve unknown effects until domain and candidate settlement.
+- Required check: controller src/hosted-decision-selftest.ts shared promoted source and production signature boundaries
+
 ### RE-6d804353b3e7 | charter-global | PROTECTED_GOVERNANCE_DRIFT
 
 Seen 1 times. Status: GUARDED.

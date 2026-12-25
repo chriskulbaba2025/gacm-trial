@@ -1,5 +1,21 @@
 {
   "errors": {
+    "RE-58c7e24db53d": {
+      "fingerprint": "58c7e24db53ddba05a9a1f06db76bcc0a298a2ef4f992b15f9d55a9ec4c89611",
+      "label": "LINKED_HOSTED_DECISION_GAP",
+      "lessons": [
+        {
+          "after_occurrences": 1,
+          "check": "controller src/hosted-decision-selftest.ts shared promoted source and production signature boundaries",
+          "prevention": "Bind exact hosted prior, operator evidence, single conditional build and owner risk decision at native admission. Preserve unknown effects until domain and candidate settlement.",
+          "root_cause": "The Git approval lacked an independently bound hosted recovery artifact and metered envelope when a promoted deployment differed from the publishing ref."
+        }
+      ],
+      "occurrences": [
+        "4fc45aa764d2360ab09138ce9498074c8b8141ea989770b924dfc735e41f4ea9"
+      ],
+      "project": "charter-global"
+    },
     "RE-6d804353b3e7": {
       "fingerprint": "6d804353b3e7ac2933602f67b41383082d2f025efba603c44ffab0be70027eb2",
       "label": "PROTECTED_GOVERNANCE_DRIFT",

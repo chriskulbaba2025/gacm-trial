@@ -1,0 +1,38 @@
+{
+  "tranche_id": "MA-13",
+  "objective": "Qualify native maintenance lifecycle, immutable source identity and protected hosted evidence for one signed linked publication with owner-operated recovery. No deployment through maintenance.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "9221dbb5e627f4c14aee5a88c43577a2ed94c002",
+  "model": "gpt-6.2-sol",
+  "allowed_paths": [
+    "CHARTER.md",
+    "tranches/MA-13.json",
+    "docs/SHARED_MAINTENANCE.md",
+    "docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md",
+    "memory/repeat_errors.json",
+    "src/gacm/gate/core.py",
+    "src/gacm/__main__.py"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "policy/**",
+    "schemas/**",
+    "tranches/MA-12.json",
+    "README.md",
+    "CURRENT_STATE.md"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "US$0 additional provider spending, no app deployment through maintenance, existing local and distinct production signatures preserved.",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high",
+  "source_contract": {
+    "version": 1,
+    "work_branch": "gacm/ma-13"
+  }
+}
