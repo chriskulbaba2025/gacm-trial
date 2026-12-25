@@ -16,6 +16,22 @@
       ],
       "project": "charter-global"
     },
+    "RE-cadab7999e8e": {
+      "fingerprint": "cadab7999e8e25adbcd64cf6833f44251b8f4fa997a4aa8539f5ba4201e72e0c",
+      "label": "ABBREVIATED_HOSTED_PROVIDER_METADATA",
+      "lessons": [
+        {
+          "after_occurrences": 1,
+          "check": "controller src/vercel-linked-release-selftest.ts two unrelated project scopes and omitted versus explicit null link, real provider link status and hosted settlement",
+          "prevention": "Before hosted release planning read full provider project and deployment identities, verify actual repository and production ref, keep hosted rollback and spend distinct, and never infer unlinking or hosted acceptance from summary fields.",
+          "root_cause": "Abbreviated hosting provider metadata omitted authoritative GitLink and GitSource; the omission was incorrectly treated as absence."
+        }
+      ],
+      "occurrences": [
+        "ac07c321b0de057879e62391bab900d36b1d538239f99acf53d879ff34f0c356"
+      ],
+      "project": "charter-global"
+    },
     "RE-f55f6895cdd5": {
       "fingerprint": "f55f6895cdd57690703467b1a9614ff11d8038fd164143fcaabc83beeb7d5cf2",
       "label": "LOCAL_ONLY_RELEASE_BOUNDARY",

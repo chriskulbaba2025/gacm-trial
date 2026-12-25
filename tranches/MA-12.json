@@ -1,0 +1,32 @@
+{
+  "tranche_id": "MA-12",
+  "objective": "Correct shared hosted provider link discovery and bind exact real Vercel deployment readback to registered GitHub production sources; reuse existing native GitHub release transport where linked; do not infer missing link from summary or bypass cost/rollback/approval.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "1e7efe669630c5555d9781cd295dea5f817e8479",
+  "model": "gpt-6.2-sol",
+  "allowed_paths": [
+    "CHARTER.md",
+    "tranches/MA-12.json",
+    "docs/SHARED_MAINTENANCE.md",
+    "docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md",
+    "memory/repeat_errors.json"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "policy/**",
+    "schemas/**",
+    "tranches/MA-11.json",
+    "README.md",
+    "CURRENT_STATE.md"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "US$0 additional provider spending, no app deployment through maintenance, existing local and distinct production signatures preserved.",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high"
+}

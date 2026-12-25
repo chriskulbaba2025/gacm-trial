@@ -94,6 +94,14 @@ Seen 1 times. Status: GUARDED.
 - Always: After each governance publication reconcile all affected installations through exclusive maintenance, confirm native readback and preserve signed work.
 - Required check: tests/test_shared_maintenance.py SharedMaintenance.test_snapshot
 
+### RE-cadab7999e8e | charter-global | ABBREVIATED_HOSTED_PROVIDER_METADATA
+
+Seen 1 times. Status: GUARDED.
+
+- Root cause: Abbreviated hosting provider metadata omitted authoritative GitLink and GitSource; the omission was incorrectly treated as absence.
+- Always: Before hosted release planning read full provider project and deployment identities, verify actual repository and production ref, keep hosted rollback and spend distinct, and never infer unlinking or hosted acceptance from summary fields.
+- Required check: controller src/vercel-linked-release-selftest.ts two unrelated project scopes and omitted versus explicit null link, real provider link status and hosted settlement
+
 ### RE-f55f6895cdd5 | charter-global | LOCAL_ONLY_RELEASE_BOUNDARY
 
 Seen 1 times. Status: GUARDED.
