@@ -75,6 +75,16 @@ def tranche_id_for_range(root: str, base: str, head: str) -> str:
     return tranche_id_from_trailers(trailers)
 
 
+def _work_branch(spec: dict[str, object]) -> str | None:
+    contract = spec.get("source_contract")
+    if not isinstance(contract, dict) or contract.get("version") != 1:
+        return None
+    branch = contract.get("work_branch")
+    if not isinstance(branch, str) or not branch.startswith("gacm/") or branch == spec["base_branch"]:
+        return None
+    return branch
+
+
 def preflight(root: str, spec: dict[str, object]) -> Verdict:
     reasons: list[str] = []
     if _git(root, "status", "--porcelain"):
@@ -86,8 +96,8 @@ def preflight(root: str, spec: dict[str, object]) -> Verdict:
         return Verdict("FAIL", (*reasons, "SOURCE_CONTRACT_REQUIRED"))
     if _git(root, "remote", "get-url", "origin").removesuffix(".git") != "https://github.com/" + spec["repository"]:
         reasons.append("REPOSITORY_MISMATCH")
-    branch = contract.get("work_branch")
-    if not isinstance(branch, str) or not branch.startswith("gacm/") or branch == spec["base_branch"]:
+    branch = _work_branch(spec)
+    if not branch:
         reasons.append("INVALID_WORK_BRANCH")
     if not branch or _git(root, "branch", "--show-current") != branch:
         reasons.append("BRANCH_MISMATCH")
@@ -100,6 +110,8 @@ def postcheck(root: str, base: str, head: str, spec: dict[str, object]) -> Verdi
     if contract is not None:
         if not isinstance(contract, dict) or contract.get("version") != 1:
             return Verdict("FAIL", ("SOURCE_CONTRACT_INVALID",))
+        if not _work_branch(spec):
+            reasons.append("INVALID_WORK_BRANCH")
         if _git(root, "rev-parse", base) != spec["start_sha"]:
             reasons.append("BASE_DRIFT")
         if _git(root, "rev-parse", head) == spec["start_sha"]:
@@ -145,12 +157,13 @@ def postcheck(root: str, base: str, head: str, spec: dict[str, object]) -> Verdi
 
 def reviewed_candidate(root: str, base: str, head: str, spec: dict[str, object]) -> Verdict:
     """Qualify a clean local descendant without treating it as an untouched start."""
-    if not spec.get("source_contract"):
-        return Verdict("FAIL", ("SOURCE_CONTRACT_REQUIRED",))
+    branch = _work_branch(spec)
+    if not branch:
+        return Verdict("FAIL", ("INVALID_WORK_BRANCH" if spec.get("source_contract") else "SOURCE_CONTRACT_REQUIRED",))
     if _git(root, "status", "--porcelain"):
         return Verdict("FAIL", ("DIRTY_WORKTREE",))
     if _git(root, "rev-parse", "HEAD") != head or _git(root, "rev-parse", base) != base:
         return Verdict("FAIL", ("PINNED_REVISIONS_REQUIRED",))
-    if _git(root, "branch", "--show-current") != spec["source_contract"]["work_branch"]:
+    if _git(root, "branch", "--show-current") != branch:
         return Verdict("FAIL", ("BRANCH_MISMATCH",))
     return postcheck(root, base, head, spec)
