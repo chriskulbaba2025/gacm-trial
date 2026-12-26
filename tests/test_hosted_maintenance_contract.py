@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class MaintenanceIdentity(unittest.TestCase):
     def test_source_contract(self):
         schema = json.loads((ROOT / "schemas/gacm-tranche.schema.json").read_text(encoding="utf-8"))
-        for name in ("MA-13", "MA-15"):
+        for name in ("MA-13", "MA-15", "MA-16"):
             spec = json.loads((ROOT / f"tranches/{name}.json").read_text(encoding="utf-8"))
             with self.subTest(name=name):
                 jsonschema.validate(spec, schema)
@@ -23,3 +23,9 @@ class MaintenanceIdentity(unittest.TestCase):
                     bad["source_contract"] = invalid
                     with self.assertRaises(jsonschema.ValidationError):
                         jsonschema.validate(bad, schema)
+
+    def test_review_scope(self):
+        charter = (ROOT / "CHARTER.md").read_text(encoding="utf-8")
+        self.assertIn("freeze the independent Sol Medium reviewer separately", charter)
+        self.assertIn("Existing grants keep their original rules", charter)
+        self.assertIn("Require owner signatures even at zero spend", charter)

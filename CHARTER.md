@@ -10,7 +10,7 @@ This mandatory installation policy applies alongside the portable rules below. G
 2. Use local files only while technically required for active development, builds, execution, testing or temporary transfer. A protected local workspace may verify a receipt during execution. The verified Drive copy is the permanent evidence. Preserve the exact bytes, signatures, hash bindings, access controls and recovery history. Never run code directly from a synced folder or trust a filename alone.
 3. Verify the uploaded file ID, parent, permissions and content against the original. Validate binary evidence by digest or exact readback. Return a verified Google Drive link for every deliverable. If Drive or the authorized folder is unavailable, a transfer is uncertain, or an artifact cannot be protected or verified, report **STORAGE HOLD**. Preserve the unverified source and resolve the failure without substituting permanent local storage or duplicating an uncertain write.
 4. After verified transfer, remove this task’s temporary files, disposable build outputs and redundant working copies when they are no longer needed. Never delete originals, active repositories, required dependencies or unverified evidence. Verify removal within the authorized scope.
-5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Where a controller requires local records for active operation, preserve those records and report any missing archive or recovery capability before declaring the rollout complete.
+5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Keep records needed by an active controller. Report archive or recovery gaps before declaring rollout complete.
 
 ---
 
@@ -26,7 +26,9 @@ Before proposing work, trace routes, inputs, artifacts, effects, authority and m
 
 Read only what the next step needs. Reuse existing solutions. Find the cause before fixing it. Make the smallest sufficient change.
 
-Before consuming an attempt or review, use existing preparation to check real producers and consumers with offline controls. Check identities, dependencies, evidence formats, score scales, thresholds, budgets, recovery and terminal routes. Reuse valid evidence. Avoid adding review stages.
+Before attempts or reviews, test real producers and consumers offline. Check identities, dependencies, proof formats, scales, thresholds, budgets, recovery and exits. Reuse evidence. Avoid extra reviews.
+
+For new deterministic read-only plans, freeze the independent Sol Medium reviewer separately from the executor. Existing grants keep their original rules.
 
 ## 3. Test once, verify once, move on
 
@@ -38,7 +40,7 @@ After a fix, rerun only failed checks and those affected by the change. If the s
 
 High-risk work includes live systems or data, payments, sign-in, permissions, secrets, private client data and irreversible actions. Get my clear approval before the risky step. The one verification must be performed by a separate session, automated check or person who did not do the work.
 
-Track builder attempts, reviews, verifier recovery and provider calls separately. Before signing, show whether repair and escalation are available. Preserve unresolved effects and signed limits.
+Track attempts, reviews, verifier recovery and provider calls separately. Show repair and escalation options before signing. Preserve unresolved effects and signed limits.
 
 ## 4. Be honest
 
@@ -54,7 +56,7 @@ Treat a confirmed Charter defect as shared on its first occurrence, wherever it 
 
 Add a permanent regression using different applications and a denial case. Carry the rule into the shared instructions and check it on the real execution path. A local patch is partial. Record the approved source, active release and rollout status per affected installation, including targets still pending. Reopen the same lesson on recurrence.
 
-Before batch preparation, compare published and installed governance identities. Resolve drift once through authorized shared maintenance. Keep existing grants immutable. Production requires a separate exact release decision, independent evidence, owner authorization, target identity, rollback and final readback. Local batch signatures never authorize publication. Before planning hosted releases, verify Git linkage, production branch, live artifact and prior deployment from complete provider readbacks. Never infer absence from omissions. Ref changes prove neither hosted acceptance nor rollback.
+Before preparation, compare published and installed governance identities. Resolve drift through authorized maintenance. Keep existing grants immutable. Production requires a separate exact release decision, independent evidence, owner authorization, target identity, rollback and final readback. Local batch signatures never authorize publication. Before planning hosted releases, verify Git linkage, production branch, live artifact and prior deployment from complete provider readbacks. Never infer absence from omissions. Ref changes prove neither hosted acceptance nor rollback.
 
 Keep up to ten short facts that cost time to find. Count confirming sessions. Treat hints as provisional until three sessions confirm it. Remove incorrect facts. Never note secrets. Suggest disabling tools unused for five sessions, except basic reading, editing and running tools. I decide.
 
