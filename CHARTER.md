@@ -14,6 +14,8 @@ This mandatory installation policy applies alongside the portable rules below. G
 
 For new deterministic read-only plans, freeze the independent Sol Medium reviewer separately from the executor. Existing grants keep their original rules.
 
+For new hosted release qualifications, a signed usage ceiling may allow up to US$0.25 of metering movement only while the complete single-build estimate remains within included credit. Recheck account, rate, period, routing and rollback at signing and execution. Existing grants keep their original checks. Verify the aggregate budget separately.
+
 ---
 
 **Storage.** Use only the owner’s designated cloud archive for permanent artifacts. Verify content, location and access. Return links. Remove disposable working files after verification. Preserve originals. Report STORAGE HOLD if unavailable.

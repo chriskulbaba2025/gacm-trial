@@ -1,3 +1,13 @@
+# Hosted release metering correction (2026-12-26)
+
+A live EMANATE release signature stopped with HOSTED_PROVIDER_SOURCE_DRIFT when itemized usage changed after qualification. The live prior deployment and both domain assignments remained unchanged. No production signature or deployment occurred. A fresh qualification and immediate review passed, but exact metering equality makes later owner signing and dispatch fragile.
+
+Controller candidate 2923da97e424e87697e6439198aab74eb024a408, tree cbac2b4ba3980130bddb70d9e9ab642ac201a03c and parent 838d7cd65da54f3aca87de61186bbd629f9b791c, introduces V2 hosted qualifications with a signed ceiling of at most US$0.25 in ordinary usage movement. The ceiling and fresh usage must retain the complete estimated build cost within included credit. Account, billing period, rate, routing, prior deployment, recovery identity, currentness and owner signature checks remain required. V1 qualifications retain their exact original comparison. A verified budget across all intended releases remains a separate condition.
+
+The candidate passed Windows type checking and 13 targeted tests. A separate GPT-6.2 Sol Medium reviewer accepted the exact candidate. Hosted CI, protected activation and release qualification are pending; this record does not claim deployment or authorize a new signature.
+
+---
+
 # Charter preparation and final verification (2026-12-21)
 
 Owner authorized qualification, conditional publication and protected installation of controller cbbac334d8d406946f289b114dd4c7ba5fefe9f5 (tree b61d594dc4a684695e256053e7a619f8e5dc24b5, parent 4384de3c7f515e925feb5dc8a930a59553446d9b). Independent read-only review passed all five checks (SHA-256 68665289539f02b99966c8226cb2880ad6705b472b850df3b78b13126c4b10a5). The isolated Windows checkout passed TypeScript and all 51 tracked self-test files. The local CI fixture suite passed 51/51 files. Hosted checks, protected installation and runtime verification are recorded separately.

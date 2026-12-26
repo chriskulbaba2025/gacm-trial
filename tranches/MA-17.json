@@ -1,0 +1,35 @@
+{
+  "tranche_id": "MA-17",
+  "objective": "Correct hosted release qualification for bounded ordinary metered usage movement. Companion controller 2923da97e424e87697e6439198aab74eb024a408. Preserve V1 grants, account, route, recovery, budget and owner signatures. Verify aggregate budget separately.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "f5897ffdddd7767f158ab874ff5e7ac4f21bfddf",
+  "model": "gpt-6.2-sol",
+  "allowed_paths": [
+    "CHARTER.md",
+    "CURRENT_STATE.md",
+    "tranches/MA-17.json",
+    "tests/test_hosted_maintenance_contract.py"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "policy/**",
+    "src/**",
+    "tranches/MA-13.json",
+    "tranches/MA-15.json",
+    "tranches/MA-16.json"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "US$0 provider spending for maintenance. Separate owner-authorized release budget.",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high",
+  "source_contract": {
+    "version": 1,
+    "work_branch": "gacm/ma-17"
+  }
+}
