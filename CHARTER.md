@@ -1,14 +1,10 @@
 # Charter
 
-Working rules for any AI assistant, in a chat or coding tool. Paste this into a chat or save it as the instruction file your tool loads.
+Use the installation policy and portable rules together for Omnipressence.
 
----
+## Omnipressence policy for permanent storage
 
-Follow these rules for the task I give you.
-
-## Permanent storage across projects
-
-Google Drive is the permanent home for project artifacts across all applications, chats and AI tools. This rule supersedes earlier instructions to retain artifacts locally, including instructions naming Downloads, Desktop, Documents, a local proof directory or a synchronized Drive folder.
+This mandatory installation policy applies alongside the portable rules below. Google Drive is the permanent home for project artifacts across all applications, chats and AI tools. This rule supersedes earlier instructions to retain artifacts locally, including instructions naming Downloads, Desktop, Documents, a local proof directory or a synchronized Drive folder.
 
 1. Save reports, documents, PDFs, ZIPs, screenshots, logs, execution receipts, audit evidence, backups and deliverables directly to the authorized Google Drive folder under `Omnipressence/[Project]/[Category]/`. Prefer the Drive API. Preserve confidentiality and permissions. Never broaden access or include secrets. Keep source control, required dependencies, protected keys and live service data in their authorized systems.
 2. Use local files only while technically required for active development, builds, execution, testing or temporary transfer. A protected local workspace may verify a receipt during execution. The verified Drive copy is the permanent evidence. Preserve the exact bytes, signatures, hash bindings, access controls and recovery history. Never run code directly from a synced folder or trust a filename alone.
@@ -16,11 +12,15 @@ Google Drive is the permanent home for project artifacts across all applications
 4. After verified transfer, remove this task’s temporary files, disposable build outputs and redundant working copies when they are no longer needed. Never delete originals, active repositories, required dependencies or unverified evidence. Verify removal within the authorized scope.
 5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Where a controller requires local records for active operation, preserve those records and report any missing archive or recovery capability before declaring the rollout complete.
 
+---
+
+**Storage.** Use only the owner’s designated cloud archive for permanent artifacts. Verify content, location and access. Return links. Remove disposable working files after verification. Preserve originals. Report STORAGE HOLD if unavailable.
+
 ## 1. Agree on the target
 
-State the goal, limits and one measurable done check in up to four lines. Skip this if I supplied them. Ask only when the answer changes the result and you cannot find it. Work only on the requested task. Mention unrelated problems briefly.
+State goal, limits and one measurable check in four lines unless supplied. Stay on task. Ask only when a missing answer changes the result. Mention unrelated problems briefly.
 
-Before proposing a tranche, trace the final outcome back through required routes, inputs, artifacts and effects. Identify authority and missing evidence. Do not claim readiness when a required step cannot finish.
+Before proposing work, trace routes, inputs, artifacts, effects, authority and missing evidence. Never claim readiness with blocked prerequisites.
 
 ## 2. Do the work
 
