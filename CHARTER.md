@@ -6,6 +6,16 @@ Working rules for any AI assistant, in a chat or coding tool. Paste this into a 
 
 Follow these rules for the task I give you.
 
+## Permanent storage across projects
+
+Google Drive is the permanent home for project artifacts across all applications, chats and AI tools. This rule supersedes earlier instructions to retain artifacts locally, including instructions naming Downloads, Desktop, Documents, a local proof directory or a synchronized Drive folder.
+
+1. Save reports, documents, PDFs, ZIPs, screenshots, logs, execution receipts, audit evidence, backups and deliverables directly to the authorized Google Drive folder under `Omnipressence/[Project]/[Category]/`. Prefer the Drive API. Preserve confidentiality and permissions. Never broaden access or include secrets. Keep source control, required dependencies, protected keys and live service data in their authorized systems.
+2. Use local files only while technically required for active development, builds, execution, testing or temporary transfer. A protected local workspace may verify a receipt during execution. The verified Drive copy is the permanent evidence. Preserve the exact bytes, signatures, hash bindings, access controls and recovery history. Never run code directly from a synced folder or trust a filename alone.
+3. Verify the uploaded file ID, parent, permissions and content against the original. Validate binary evidence by digest or exact readback. Return a verified Google Drive link for every deliverable. If Drive or the authorized folder is unavailable, a transfer is uncertain, or an artifact cannot be protected or verified, report **STORAGE HOLD**. Preserve the unverified source and resolve the failure without substituting permanent local storage or duplicating an uncertain write.
+4. After verified transfer, remove this task’s temporary files, disposable build outputs and redundant working copies when they are no longer needed. Never delete originals, active repositories, required dependencies or unverified evidence. Verify removal within the authorized scope.
+5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Where a controller requires local records for active operation, preserve those records and report any missing archive or recovery capability before declaring the rollout complete.
+
 ## 1. Agree on the target
 
 State the goal, limits and one measurable done check in up to four lines. Skip this if I supplied them. Ask only when the answer changes the result and you cannot find it. Work only on the requested task. Mention unrelated problems briefly.
