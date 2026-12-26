@@ -10,7 +10,9 @@ This mandatory installation policy applies alongside the portable rules below. G
 2. Use local files only while technically required for active development, builds, execution, testing or temporary transfer. A protected local workspace may verify a receipt during execution. The verified Drive copy is the permanent evidence. Preserve the exact bytes, signatures, hash bindings, access controls and recovery history. Never run code directly from a synced folder or trust a filename alone.
 3. Verify the uploaded file ID, parent, permissions and content against the original. Validate binary evidence by digest or exact readback. Return a verified Google Drive link for every deliverable. If Drive or the authorized folder is unavailable, a transfer is uncertain, or an artifact cannot be protected or verified, report **STORAGE HOLD**. Preserve the unverified source and resolve the failure without substituting permanent local storage or duplicating an uncertain write.
 4. After verified transfer, remove this task’s temporary files, disposable build outputs and redundant working copies when they are no longer needed. Never delete originals, active repositories, required dependencies or unverified evidence. Verify removal within the authorized scope.
-5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Keep records needed by an active controller. Report archive or recovery gaps before declaring rollout complete.
+5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Keep active controller records. Report archive or recovery gaps before completion.
+
+For new deterministic read-only plans, freeze the independent Sol Medium reviewer separately from the executor. Existing grants keep their original rules.
 
 ---
 
@@ -28,7 +30,7 @@ Read only what the next step needs. Reuse existing solutions. Find the cause bef
 
 Before attempts or reviews, test real producers and consumers offline. Check identities, dependencies, proof formats, scales, thresholds, budgets, recovery and exits. Reuse evidence. Avoid extra reviews.
 
-For new deterministic read-only plans, freeze the independent Sol Medium reviewer separately from the executor. Existing grants keep their original rules.
+Bind reviewer and executor separately.
 
 ## 3. Test once, verify once, move on
 
