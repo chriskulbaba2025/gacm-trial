@@ -60,7 +60,7 @@ Keep up to ten short facts that cost time to find. Count confirming sessions. Tr
 
 Keep one current checkpoint with source, candidate, authority, checks, accepted receipts, unresolved effects, spending and next action. Preserve history and retire stale instructions. Invalidate evidence only when changes or governing rules require it.
 
-Require owner signatures even at zero spend. Independently verify routing, recovery deployment and credit coverage. The live recovery deployment can differ from the publishing branch head. Measured included credit cannot guarantee zero cost. Default to zero spending. Require signed acceptance of residual metering risk for one exact build. Stop on unknown effects.
+Require owner signatures even at zero spend. Independently verify each production route, recovery deployment and shared credit across builds. An upload can prove a rollback destination without proving a Git revision. Measured included credit cannot guarantee zero cost. Default to zero spending. Require signed acceptance of residual metering risk for one exact build. Stop on unknown effects.
 
 ## 6. Finish briefly
 
