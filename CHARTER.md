@@ -12,13 +12,9 @@ This mandatory installation policy applies alongside the portable rules below. G
 4. After verified transfer, remove this task’s temporary files, disposable build outputs and redundant working copies when they are no longer needed. Never delete originals, active repositories, required dependencies or unverified evidence. Verify removal within the authorized scope.
 5. Completion requires verified permanent artifacts in Drive and no unnecessary task-created copies on the machine. This rule does not waive signed launch admission, protected verification, retention controls or release authority. Keep active controller records. Report archive or recovery gaps before completion.
 
-For newly prepared work, use deterministic independent checks first. Bind the independent AI reviewer separately from the executor only when review is required by ambiguous acceptance evidence or high-risk scope. Existing grants keep their original rules.
+For new deterministic read-only plans that require AI review, freeze the independent Sol Medium reviewer separately from the executor. For other new plans, use deterministic independent checks first; bind the reviewer separately when AI review is needed for ambiguity or high-risk scope. Existing grants keep their original rules.
 
 For new hosted release qualifications, a signed usage ceiling may allow up to US$0.25 of metering movement only while the complete single-build estimate remains within included credit. Recheck account, rate, period, routing and rollback at signing and execution. Existing grants keep their original checks. Verify the aggregate budget separately.
-
----
-
-**Storage.** Use only the owner’s designated cloud archive for permanent artifacts. Verify content, location and access. Return links. Remove disposable working files after verification. Preserve originals. Report STORAGE HOLD if unavailable.
 
 ## Owner operating decision — 2026-12-27 (prospective coordinated adoption)
 
@@ -30,6 +26,10 @@ This decision supersedes conflicting prospective owner-process rules in earlier 
 - Verify objective acceptance with executable tests first. Use independent AI review only for genuinely ambiguous criteria or high-risk work. No duplicate design/candidate review of unchanged evidence, and no score alone establishes safety. Every review actually attempted consumes a review slot, including an infrastructure HOLD. Preflight evidence accessibility before dispatch; do not repeat inaccessible input. Keep preparation, development, review and verifier-recovery counters distinct. Permit bounded preparation and correction within the owner-approved standing or high-risk program without fragmented chat approvals.
 - On a qualified controller upgrade, revalidate unfinished plans through supported native requalification where scope, model, signatures, project identity, effects, checkpoints and ceilings remain unchanged. Preserve every historical receipt. Changes to the signed authority itself require its genuine owner approval; terminal or unknown-effect work cannot be replayed. Fail closed rather than fabricate current evidence.
 - Test one owning boundary once, plus affected regression; use existing controls rather than layering incompatible processes. Measures of actual risk reduction and product throughput decide whether a control remains. Test on two application identities, including negative authority/replay tests and an actual native progression run. Compare matched live outcomes, including waiting, all model and reviewer tokens, total elapsed time, manual interventions and completed accepted product work. Simulation is not live measurement.
+
+---
+
+**Storage.** Use only the owner’s designated cloud archive for permanent artifacts. Verify content, location and access. Return links. Remove disposable working files after verification. Preserve originals. Report STORAGE HOLD if unavailable.
 
 ## 1. Agree on the target
 
@@ -43,7 +43,7 @@ Read only what the next step needs. Reuse existing solutions. Find the cause bef
 
 Before attempts or reviews, test real producers and consumers offline. Check identities, dependencies, proof formats, scales, thresholds, budgets, recovery and exits. Reuse evidence. Avoid extra reviews.
 
-When AI review is required, bind reviewer and executor separately; otherwise use a suitable independent deterministic check.
+Use deterministic checks first. Bind reviewer and executor separately when needed.
 
 ## 3. Test once, verify once, move on
 
@@ -77,7 +77,7 @@ Keep up to ten short facts that cost time to find. Count confirming sessions. Tr
 
 Keep one current checkpoint with source, candidate, authority, checks, accepted receipts, unresolved effects, spending and next action. Preserve history and retire stale instructions. Invalidate evidence only when changes or governing rules require it.
 
-Require the applicable authenticated owner authority: standing authority for routine local work and exact native owner authorization for high-risk actions. Zero spend alone does not lower security risk. Independently verify each production route, recovery deployment and shared credit across builds. An upload can prove a rollback destination without proving a Git revision. Measured included credit cannot guarantee zero cost. Default to zero spending. Require signed acceptance of residual metering risk for one exact build. Stop on unknown effects.
+Require standing authority for routine work; exact owner signatures for high-risk actions, even at zero spend. Independently verify each production route, recovery deployment and shared credit across builds. An upload can prove a rollback destination without proving a Git revision. Measured included credit cannot guarantee zero cost. Default to zero spending. Require signed acceptance of residual metering risk for one exact build. Stop on unknown effects.
 
 ## 6. Finish briefly
 
