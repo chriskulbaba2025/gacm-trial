@@ -1,0 +1,37 @@
+{
+  "tranche_id": "MA-18",
+  "objective": "Align the existing governance contract with the owner-approved risk-based authority policy prospectively; preserve all historical grants, execution balances and separate production authorization. No activation or production authority granted.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "fe732d6f00c6f597d1c833a0464ba46b758686f1",
+  "model": "gpt-6.2-sol",
+  "allowed_paths": [
+    "CHARTER.md",
+    "README.md",
+    "docs/GACM_EXECUTABLE_LAUNCH_ADMISSION_V1.md",
+    "tests/test_hosted_maintenance_contract.py",
+    "tranches/MA-18.json"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "policy/**",
+    "src/**",
+    "tranches/MA-13.json",
+    "tranches/MA-15.json",
+    "tranches/MA-16.json",
+    "tranches/MA-17.json"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "US$0 external provider spend. Separate high-risk activation authorization remains required.",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high",
+  "source_contract": {
+    "version": 1,
+    "work_branch": "gacm/ma-18"
+  }
+}
