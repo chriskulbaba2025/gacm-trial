@@ -1,5 +1,25 @@
 {
   "errors": {
+    "RE-34372a6b8d35": {
+      "fingerprint": "34372a6b8d35e5c234860533c54e7d83c8326524c37ca18ca3c3f2779eeff724",
+      "label": "SIGNED_CHECK_ARGUMENT_BOUNDARY_LOSS",
+      "lessons": [
+        {
+          "after_occurrences": 5,
+          "check": "Controller instruction-contract-selftest: two distinct application subprocesses fail with old flattening, pass exact argv, and reject wrong product values.",
+          "prevention": "Use the lossless argv representation from the first attempt whenever whitespace or empty arguments would lose boundaries; never select a known broken format from memory.",
+          "root_cause": "The controller flattened signed command arguments and withheld the lossless rendering until after a first failure or a learned hint."
+        }
+      ],
+      "occurrences": [
+        "130d1e60621ea51e4d99c138e7379e77a6dfcc443595f8e1bca1960de04b8d97",
+        "9b8fc76169c8a4cee8ca1f43024d632312cb7a2ad62a59ff99801de4c3f6db79",
+        "bd473b47740953cd54fb24c699fbb59f154f9f81629af1b2972a8a36a3296a5a",
+        "d268ab569045fd8c30c837c9ce6d9d1832fe0917e6b38a87201d33e37aa54c60",
+        "e92ce22053850a2dd5725011dee2ab207c8656d2f290b217c763077ae8583446"
+      ],
+      "project": "charter-global"
+    },
     "RE-58c7e24db53d": {
       "fingerprint": "58c7e24db53ddba05a9a1f06db76bcc0a298a2ef4f992b15f9d55a9ec4c89611",
       "label": "LINKED_HOSTED_DECISION_GAP",

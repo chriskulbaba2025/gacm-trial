@@ -1,15 +1,4 @@
-"""Record governed errors and force a lesson when the same one happens again.
-
-Confirmed shared Charter constraints are actionable immediately across applications.
-Ordinary product first occurrence: remembered as WATCHING.
-Second distinct occurrence: ACTION_REQUIRED. A project-scoped rule is written into the
-process document supplied to every governed builder, and ``check`` fails until a root
-cause, a prevention rule and an existing regression check are recorded.
-Recurrence after that: ACTION_REQUIRED again, because the prevention did not hold.
-
-This repository is public. Raw error text, paths and output are never stored; only
-controlled labels and a fingerprint of the normalized text.
-"""
+"""Charter-wide confirmed approach defects only. Old replacements stay in history; application evidence stays local."""
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +20,6 @@ SHARED = "charter-global"
 
 def threshold(entry: dict[str, Any]) -> int:
     return 1 if entry["project"] == SHARED else REPEAT_THRESHOLD
-MAX_RULES = 40
 
 FAILURE_SCHEMA = "GACM_INDEPENDENT_FAILURE_V1"
 STATE_SCHEMA = "GACM_SEQUENTIAL_BATCH_STATE_V1"
@@ -197,6 +185,8 @@ def resolve(ledger: dict[str, Any], error_id: str, root_cause: str, prevention: 
     entry = ledger["errors"].get(error_id)
     if entry is None:
         raise LedgerError("UNKNOWN_ERROR_ID")
+    if entry["project"] != SHARED:
+        raise LedgerError("PROJECT_LESSON_LOCAL_ONLY")
     if status(entry) != "ACTION_REQUIRED":
         raise LedgerError("NO_ACTION_REQUIRED")
     if any(normalize(lesson["prevention"]) == normalize(prevention) for lesson in entry["lessons"]):
@@ -207,29 +197,18 @@ def resolve(ledger: dict[str, Any], error_id: str, root_cause: str, prevention: 
 
 
 def render(ledger: dict[str, Any]) -> str:
-    repeated = [(k, e) for k, e in sorted(ledger["errors"].items()) if status(e) != "WATCHING"]
-    if len(repeated) > MAX_RULES:
-        raise LedgerError("TOO_MANY_RULES_CONSOLIDATE_FIRST")
+    active = [(k, e) for k, e in sorted(ledger["errors"].items()) if e["project"] == SHARED and status(e) == "GUARDED"]
     lines = [
-        BEGIN, "## Repeated-error rules (generated)", "",
-        f"Generated from `{LEDGER}`; do not edit by hand. Rules marked charter-global apply to every project. Other rules stay local.",
-        "These rules add checks. They never expand scope, budget, retries, permissions or approval.", ""]
-    if not repeated:
-        lines += ["No repeated errors are recorded.", ""]
-    for error_id, entry in repeated:
+        BEGIN, "## Current Charter approach replacements (generated)", "",
+        f"Generated from `{LEDGER}`; do not edit by hand. Only verified charter-global replacements are active.",
+        "Replace the broken approach at its owning boundary; never stack its old and new rules. Preserve authority, safety and signed limits.", ""]
+    if not active:
+        lines += ["No verified Charter replacements are recorded.", ""]
+    for error_id, entry in active:
+        lesson = entry["lessons"][-1]
         lines += [f"### {error_id} | {entry['project']} | {entry['label']}", "",
-                  f"Seen {len(entry['occurrences'])} times. Status: {status(entry)}.", ""]
-        if status(entry) == "ACTION_REQUIRED":
-            lines += ["- Do not retry the earlier fix. Diagnose the root cause before editing.",
-                      "- Reproduce the error with a check that fails first, then make that check pass.",
-                      "- Report the root cause, the prevention and the check so this rule can be completed."]
-            if entry["lessons"]:
-                lines.append(f"- This prevention did not hold: {entry['lessons'][-1]['prevention']}")
-        else:
-            lesson = entry["lessons"][-1]
-            lines += [f"- Root cause: {lesson['root_cause']}", f"- Always: {lesson['prevention']}",
-                      f"- Required check: {lesson['check']}"]
-        lines.append("")
+                  f"- Root cause: {lesson['root_cause']}", f"- Current replacement: {lesson['prevention']}",
+                  f"- Existing regression: {lesson['check']}", ""]
     return "\n".join(lines + [END])
 
 
@@ -263,7 +242,7 @@ def check(root: Path, base: str | None = None) -> dict[str, Any]:
         document = (root / PROCESS_DOC).read_text(encoding="utf-8")
         if _with_rules(document, render(ledger)) != document:
             reasons.append("PROCESS_NOT_SYNCHRONIZED_WITH_MEMORY")
-        reasons += [f"ACTION_REQUIRED:{k}" for k, e in sorted(ledger["errors"].items()) if status(e) == "ACTION_REQUIRED"]
+        reasons += [f"ACTION_REQUIRED:{k}" for k, e in sorted(ledger["errors"].items()) if e["project"] == SHARED and status(e) == "ACTION_REQUIRED"]
         if base:
             git = ["git", "-C", str(root)]
             subprocess.run([*git, "rev-parse", "--verify", f"{base}^{{commit}}"], check=True, capture_output=True)

@@ -22,15 +22,18 @@ def learn_main(root: Path, args: argparse.Namespace) -> int:
             error_id, added = repeat_errors.shared_constraint(ledger, args.family, args.evidence_sha256)
             recorded = [error_id] if added else []
         elif args.learn_command == "ingest":
-            recorded = repeat_errors.ingest(ledger, args.project, Path(args.evidence))
+            observed = repeat_errors.ingest(repeat_errors.empty_ledger(), args.project, Path(args.evidence))
+            print(json.dumps({"status": "LOCAL_EVIDENCE_ONLY", "recorded": [], "observed": observed}, sort_keys=True))
+            return 0
         else:
             repeat_errors.resolve(ledger, args.id, args.root_cause, args.prevention, args.check)
             recorded = [args.id]
-        repeat_errors.save(root, ledger)
+        if recorded:
+            repeat_errors.save(root, ledger)
     except (OSError, ValueError) as error:
         print(json.dumps({"status": "HOLD", "reasons": [str(error)]}, sort_keys=True))
         return 1
-    required = [k for k, e in sorted(ledger["errors"].items()) if repeat_errors.status(e) == "ACTION_REQUIRED"]
+    required = [k for k, e in sorted(ledger["errors"].items()) if e["project"] == repeat_errors.SHARED and repeat_errors.status(e) == "ACTION_REQUIRED"]
     print(json.dumps({"status": "ACTION_REQUIRED" if required else "PASS", "recorded": recorded, "action_required": required}, sort_keys=True))
     return 2 if required else 0
 
