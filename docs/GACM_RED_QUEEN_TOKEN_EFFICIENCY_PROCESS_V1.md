@@ -2,7 +2,7 @@
 
 **Status:** proposed governance process for review  
 **Scope:** GACM governed coding tranches  
-**Authority:** additive to the frozen GACM methodology; it does not authorize a new tranche, controller mutation, production action, model/provider change, or autonomous next-tranche progression.
+**Authority:** applies the current Charter methodology; it does not authorize a new tranche, controller mutation, production action, model/provider change, or autonomous next-tranche progression.
 
 ## Purpose
 
@@ -55,7 +55,7 @@ Three protocols are adapted from Microsoft's [TokenEconomizer](https://github.co
 | Unused tools | Propose turning off a tool that went unused for five sessions, or for ten prompts across at least two sessions. | Never the tools for reading, editing and running. The owner decides, and it is reversible. |
 | Failure loops | When the same failure appears a second time without progress, name the repeated pattern and take one materially different approach, testing the new idea before editing. | A changing or narrowing failure is progress. Redirect once; at the third failed repair, stop and diagnose again. |
 
-A fact is a hint, never authority: it cannot change scope, approval, limits or required checks. Record facts only in files the tranche may change; otherwise report them to the owner. Use evidence the run already produced, with no extra model calls. An error that repeats across runs follows the repeated-error process instead of the three-session rule.
+A fact is a hint, never authority: it cannot change scope, approval, limits or required checks. Record facts only in files the tranche may change; otherwise report them to the owner. Use evidence the run already produced, with no extra model calls. Project errors remain local; only a confirmed Charter approach defect follows the shared replacement process.
 
 ## Receipt
 
@@ -74,48 +74,46 @@ This receipt supplements the frozen acceptance contract. It does not replace any
 
 ## Implementation boundary
 
-This document provides an additive operating contract. It does not assert that `gacm-controller` currently enforces these controls. A future controller-boundary tranche must inspect the actual controller, map each field and negative control to an owning implementation boundary, add deterministic tests, and produce exact-candidate runtime proof before claiming enforcement.
+This document describes the current operating contract. It does not assert that `gacm-controller` currently enforces these controls. A future controller-boundary tranche must inspect the actual controller, map each field and negative control to an owning implementation boundary, add deterministic tests, and produce exact-candidate runtime proof before claiming enforcement.
 
 ## Shared maintenance and production
 
 On a confirmed shared constraint, use the Charter-wide learning rule immediately. Record a stable cause family and the digest of a redacted observation with the existing learn command. Include new applications automatically. Keep a distinct release decision separate from local execution. Follow docs/SHARED_MAINTENANCE.md.
 
 <!-- BEGIN GENERATED REPEATED-ERROR RULES -->
-## Repeated-error rules (generated)
+## Current Charter approach replacements (generated)
 
-Generated from `memory/repeat_errors.json`; do not edit by hand. Rules marked charter-global apply to every project. Other rules stay local.
-These rules add checks. They never expand scope, budget, retries, permissions or approval.
+Generated from `memory/repeat_errors.json`; do not edit by hand. Only verified charter-global replacements are active.
+Replace the broken approach at its owning boundary; never stack its old and new rules. Preserve authority, safety and signed limits.
+
+### RE-34372a6b8d35 | charter-global | SIGNED_CHECK_ARGUMENT_BOUNDARY_LOSS
+
+- Root cause: The controller flattened signed command arguments and withheld the lossless rendering until after a first failure or a learned hint.
+- Current replacement: Use the lossless argv representation from the first attempt whenever whitespace or empty arguments would lose boundaries; never select a known broken format from memory.
+- Existing regression: Controller instruction-contract-selftest: two distinct application subprocesses fail with old flattening, pass exact argv, and reject wrong product values.
 
 ### RE-58c7e24db53d | charter-global | LINKED_HOSTED_DECISION_GAP
 
-Seen 1 times. Status: GUARDED.
-
 - Root cause: The Git approval lacked an independently bound hosted recovery artifact and metered envelope when a promoted deployment differed from the publishing ref.
-- Always: Bind exact hosted prior, operator evidence, single conditional build and owner risk decision at native admission. Preserve unknown effects until domain and candidate settlement.
-- Required check: controller src/hosted-decision-selftest.ts shared promoted source and production signature boundaries
+- Current replacement: Bind exact hosted prior, operator evidence, single conditional build and owner risk decision at native admission. Preserve unknown effects until domain and candidate settlement.
+- Existing regression: controller src/hosted-decision-selftest.ts shared promoted source and production signature boundaries
 
 ### RE-6d804353b3e7 | charter-global | PROTECTED_GOVERNANCE_DRIFT
 
-Seen 1 times. Status: GUARDED.
-
 - Root cause: Published governance advanced while the shared installed snapshot retained the earlier identity.
-- Always: After each governance publication reconcile all affected installations through exclusive maintenance, confirm native readback and preserve signed work.
-- Required check: tests/test_shared_maintenance.py SharedMaintenance.test_snapshot
+- Current replacement: After each governance publication reconcile all affected installations through exclusive maintenance, confirm native readback and preserve signed work.
+- Existing regression: tests/test_shared_maintenance.py SharedMaintenance.test_snapshot
 
 ### RE-cadab7999e8e | charter-global | ABBREVIATED_HOSTED_PROVIDER_METADATA
 
-Seen 1 times. Status: GUARDED.
-
 - Root cause: Abbreviated hosting provider metadata omitted authoritative GitLink and GitSource; the omission was incorrectly treated as absence.
-- Always: Before hosted release planning read full provider project and deployment identities, verify actual repository and production ref, keep hosted rollback and spend distinct, and never infer unlinking or hosted acceptance from summary fields.
-- Required check: controller src/vercel-linked-release-selftest.ts two unrelated project scopes and omitted versus explicit null link, real provider link status and hosted settlement
+- Current replacement: Before hosted release planning read full provider project and deployment identities, verify actual repository and production ref, keep hosted rollback and spend distinct, and never infer unlinking or hosted acceptance from summary fields.
+- Existing regression: controller src/vercel-linked-release-selftest.ts two unrelated project scopes and omitted versus explicit null link, real provider link status and hosted settlement
 
 ### RE-f55f6895cdd5 | charter-global | LOCAL_ONLY_RELEASE_BOUNDARY
 
-Seen 1 times. Status: GUARDED.
-
 - Root cause: A local signed batch was being planned as the production publisher despite its explicit local-only authority.
-- Always: Before signing, identify the separate owner-authorized release adapter and rollback path. Keep local execution flags false and refuse an unbound release.
-- Required check: tests/test_shared_maintenance.py ReleaseReview and controller src/production-admission-selftest.ts
+- Current replacement: Before signing, identify the separate owner-authorized release adapter and rollback path. Keep local execution flags false and refuse an unbound release.
+- Existing regression: tests/test_shared_maintenance.py ReleaseReview and controller src/production-admission-selftest.ts
 
 <!-- END GENERATED REPEATED-ERROR RULES -->

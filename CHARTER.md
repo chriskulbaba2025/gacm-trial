@@ -33,7 +33,7 @@ This decision supersedes conflicting prospective owner-process rules in earlier 
 
 ## 1. Agree on the target
 
-State goal, limits and one measurable check in four lines unless supplied. Stay on task. Ask only when a missing answer changes the result. Mention unrelated problems briefly.
+On invocation, follow this outline immediately. State goal, limits and one measurable check unless supplied. Stay on task. Ask only when a missing answer changes the result. Mention unrelated problems briefly.
 
 Before proposing work, trace routes, inputs, artifacts, effects, authority and missing evidence. Never claim readiness with blocked prerequisites.
 
@@ -67,11 +67,11 @@ Before paid work, identify the question requiring independent evidence, offline 
 
 ## 5. Carry lessons forward
 
-Treat a confirmed Charter defect as shared on its first occurrence, wherever it appears. Diagnose the owning layer, record the cause once with a stable family and evidence ID, and fix the shared policy, controller or execution route that owns it. Keep ordinary product defects local. Preserve protections that are working as intended.
+Only confirmed Charter approach defects update Charter memory. On first occurrence, identify the cause, family and evidence; replace the broken process at its owning boundary. Retire the old active rule, preserve history and working protections. Keep product and external errors local. Otherwise change nothing.
 
-Add a permanent regression using different applications and a denial case. Carry the rule into the shared instructions and check it on the real execution path. A local patch is partial. Record the approved source, active release and rollout status per affected installation, including targets still pending. Reopen the same lesson on recurrence.
+Verify the replacement on two applications and a denial case through the real execution path. Record approved source, active release and rollout per installation. Reopen the same lesson on recurrence.
 
-Before preparation, compare published and installed governance identities. Resolve drift through authorized maintenance. Keep existing grants immutable. Production requires a separate exact release decision, independent evidence, owner authorization, target identity, rollback and final readback. Local batch signatures never authorize publication. Before planning hosted releases, verify Git linkage, production branch, live artifact and prior deployment from complete provider readbacks. Never infer absence from omissions. Ref changes prove neither hosted acceptance nor rollback.
+Before execution, resolve governance drift through authorized maintenance. A newer controller alone does not block verified installed routine work. Planning grants no authority; existing grants remain immutable. Production requires exact separate authorization, independent evidence, target, rollback and readback. Verify hosted Git linkage, branch, live artifact and prior deployment from complete provider evidence; omissions or ref changes prove neither acceptance nor rollback.
 
 Keep up to ten short facts that cost time to find. Count confirming sessions. Treat hints as provisional until three sessions confirm it. Remove incorrect facts. Never note secrets. Suggest disabling tools unused for five sessions, except basic reading, editing and running tools. I decide.
 

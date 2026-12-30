@@ -51,69 +51,116 @@ class RepeatErrorLearningTests(unittest.TestCase):
         return (self.root / learning.PROCESS_DOC).read_text(encoding="utf-8")
 
     def repeat(self) -> str:
-        self.receipt("batch-T1-1")
-        self.receipt("later-batch-T4-2", family="PRODUCT_DEFECT:other-check-id")
-        code, output = self.ingest()
+        code, output = self.cli("shared", "--family", "SIGNED_CHECK_ARGUMENT_BOUNDARY_LOSS", "--evidence-sha256", "a" * 64)
         self.assertEqual(code, 2)
         return output["action_required"][0]
 
-    def test_first_occurrence_is_remembered_without_changing_the_process(self) -> None:
-        before = self.document()
+    def test_project_receipts_never_mutate_charter_memory_or_process(self) -> None:
+        before, memory = self.document(), (self.root / learning.LEDGER).read_bytes()
         self.receipt("batch-T1-1")
-        self.assertEqual(self.ingest()[0], 0)
-        self.assertEqual(len(learning.load(self.root)["errors"]), 1)
+        self.receipt("third-T1-1")
+        for app in ("fixture-text", "fixture-json"):
+            code, output = self.ingest(app)
+            self.assertEqual(code, 0)
+            self.assertEqual(output["status"], "LOCAL_EVIDENCE_ONLY")
+            self.assertEqual(output["recorded"], [])
+            self.assertEqual(len(output["observed"]), 2)
+        self.assertEqual((self.root / learning.LEDGER).read_bytes(), memory)
         self.assertEqual(self.document(), before)
         self.assertEqual(self.cli("check")[0], 0)
 
-    def test_same_receipt_read_twice_is_not_a_repeat(self) -> None:
-        self.receipt("batch-T1-1")
-        self.ingest()
-        code, output = self.ingest()
-        self.assertEqual((code, output["recorded"]), (0, []))
-
-    def test_second_occurrence_changes_memory_and_process_and_blocks(self) -> None:
+    def test_shared_confirmed_defect_is_actionable_before_replacement(self) -> None:
         error_id = self.repeat()
-        self.assertIn(error_id, self.document())
-        self.assertIn("Diagnose the root cause before editing", self.document())
+        self.assertNotIn(error_id, self.document())
         self.assertEqual(self.cli("check"), (1, {"status": "FAIL", "reasons": [f"ACTION_REQUIRED:{error_id}"]}))
-
-    def test_resolution_becomes_a_rule_and_unblocks(self) -> None:
-        self.assertEqual(self.resolve(self.repeat())[0], 0)
-        self.assertIn(f"- Always: {PREVENTION}", self.document())
+        self.assertEqual(self.resolve(error_id)[0], 0)
+        self.assertIn(f"- Current replacement: {PREVENTION}", self.document())
         self.assertEqual(self.cli("check")[0], 0)
 
-    def test_recurrence_after_resolution_blocks_and_rejects_the_same_prevention(self) -> None:
+    def test_recurrence_retires_old_approach_and_replaces_in_same_family(self) -> None:
         error_id = self.repeat()
         self.resolve(error_id)
-        self.receipt("third-T1-1")
-        self.assertEqual(self.ingest()[0], 2)
-        self.assertIn(f"This prevention did not hold: {PREVENTION}", self.document())
+        self.assertEqual(self.cli("shared", "--family", "SIGNED_CHECK_ARGUMENT_BOUNDARY_LOSS", "--evidence-sha256", "a" * 64)[0], 0)
+        self.assertEqual(self.cli("shared", "--family", "SIGNED_CHECK_ARGUMENT_BOUNDARY_LOSS", "--evidence-sha256", "b" * 64)[0], 2)
+        self.assertNotIn(PREVENTION, self.document())
         self.assertEqual(self.resolve(error_id)[1]["reasons"], ["PREVENTION_ALREADY_FAILED"])
-        self.assertEqual(self.resolve(error_id, "Remove the single-account setting entirely.")[0], 0)
+        replacement = "Preserve exact arguments throughout the request."
+        self.assertEqual(self.resolve(error_id, replacement)[0], 0)
+        self.assertIn(replacement, self.document())
+        self.assertNotIn(PREVENTION, self.document())
+        self.assertEqual(len(learning.load(self.root)["errors"][error_id]["lessons"]), 2)
+        self.assertEqual(self.cli("check")[0], 0)
 
-    def test_different_errors_and_projects_do_not_match(self) -> None:
-        self.receipt("batch-T1-1")
-        self.ingest()
-        self.ingest("production-prysm")
-        self.receipt("batch-T1-2", title="report exports as PDF")
-        self.assertEqual(self.ingest()[0], 0)
-        self.assertEqual(len(learning.load(self.root)["errors"]), 3)
-
-    def test_held_batches_repeat_but_consequences_are_ignored(self) -> None:
+    def test_external_and_product_failures_leave_shared_memory_unchanged(self) -> None:
+        before = (self.root / learning.LEDGER).read_bytes()
         for index, reason in enumerate(("EXECUTOR_BLOCKED:AUTHENTICATION_FAILURE:EXECUTOR_CLI_AUTHENTICATION",) * 2
                                        + ("TRANCHE_REPAIR_BOUND_EXHAUSTED",) * 2):
             (self.proof / f"{index}.json").write_text(json.dumps({
                 "schema": learning.STATE_SCHEMA, "batchId": f"batch-{index}", "phase": "HOLD",
                 "executionCount": 1, "reason": reason}), encoding="utf-8")
-        self.assertEqual(len(self.ingest()[1]["action_required"]), 1)
-        entries = learning.load(self.root)["errors"].values()
-        self.assertEqual([e["label"] for e in entries], ["EXECUTOR_BLOCKED:AUTHENTICATION_FAILURE:EXECUTOR_CLI_AUTHENTICATION"])
+        self.assertEqual(self.ingest()[0], 0)
+        self.assertEqual((self.root / learning.LEDGER).read_bytes(), before)
 
     def test_raw_error_text_is_never_stored(self) -> None:
-        self.repeat()
+        self.receipt("batch-T1-1")
+        self.ingest()
         stored = (self.root / learning.LEDGER).read_text(encoding="utf-8") + self.document()
         self.assertNotIn("secret-client-output", stored)
         self.assertNotIn("second client can approve", stored)
+
+    def test_first_occurrence_is_remembered_without_changing_the_process(self) -> None:
+        before = self.document()
+        self.receipt("batch-T1-1")
+        code, output = self.ingest()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(output["observed"]), 1)
+        self.assertEqual(learning.load(self.root)["errors"], {})
+        self.assertEqual(self.document(), before)
+
+    def test_same_receipt_read_twice_is_not_a_repeat(self) -> None:
+        self.receipt("batch-T1-1")
+        first = self.ingest()
+        self.assertEqual(self.ingest(), first)
+        self.assertEqual(first[1]["recorded"], [])
+        self.assertEqual(learning.load(self.root)["errors"], {})
+
+    def test_second_occurrence_changes_memory_and_process_and_blocks(self) -> None:
+        # The old behavior was the defect: only a verified shared approach issue
+        # can block qualification of a new Charter release.
+        key = self.repeat()
+        self.assertEqual(self.resolve(key)[0], 0)
+        self.assertEqual(self.cli("shared", "--family", "SIGNED_CHECK_ARGUMENT_BOUNDARY_LOSS", "--evidence-sha256", "c"*64)[0], 2)
+        self.assertNotIn(PREVENTION, self.document())
+        self.assertEqual(self.cli("check")[1]["reasons"], [f"ACTION_REQUIRED:{key}"])
+        self.receipt("batch-local-1")
+        self.assertEqual(self.ingest()[0], 0)
+
+    def test_resolution_becomes_a_rule_and_unblocks(self) -> None:
+        key = self.repeat()
+        self.assertEqual(self.resolve(key)[0], 0)
+        self.assertEqual(self.document().count(PREVENTION), 1)
+        self.assertEqual(self.cli("check")[0], 0)
+
+    def test_recurrence_after_resolution_blocks_and_rejects_the_same_prevention(self) -> None:
+        self.test_recurrence_retires_old_approach_and_replaces_in_same_family()
+
+    def test_different_errors_and_projects_do_not_match(self) -> None:
+        self.receipt("batch-T1-1")
+        self.receipt("batch-T1-2", title="report exports as PDF")
+        one, two = self.ingest("fixture-text"), self.ingest("fixture-json")
+        self.assertEqual(one[0], 0)
+        self.assertEqual(two[0], 0)
+        self.assertEqual(len(set(one[1]["observed"])), 2)
+        self.assertTrue(set(one[1]["observed"]).isdisjoint(two[1]["observed"]))
+        self.assertEqual(learning.load(self.root)["errors"], {})
+
+    def test_held_batches_repeat_but_consequences_are_ignored(self) -> None:
+        self.test_external_and_product_failures_leave_shared_memory_unchanged()
+        ledger = learning.empty_ledger()
+        ids = learning.ingest(ledger, "fixture-text", self.proof)
+        self.assertEqual(len(ids), 2)
+        self.assertEqual(len(ledger["errors"]), 1)
+        self.assertEqual(learning.load(self.root)["errors"], {})
 
     def test_unsafe_lesson_text_is_rejected(self) -> None:
         error_id = self.repeat()
@@ -128,9 +175,9 @@ class RepeatErrorLearningTests(unittest.TestCase):
         self.assertEqual((self.root / learning.LEDGER).read_bytes(), before)
 
     def test_hand_edited_process_is_rejected(self) -> None:
-        self.repeat()
+        self.resolve(self.repeat())
         path = self.root / learning.PROCESS_DOC
-        path.write_text(self.document().replace("Do not retry the earlier fix.", "Retry freely."), encoding="utf-8")
+        path.write_text(self.document().replace(PREVENTION, "Retry freely."), encoding="utf-8")
         self.assertIn("PROCESS_NOT_SYNCHRONIZED_WITH_MEMORY", self.cli("check")[1]["reasons"])
 
     def test_deleting_a_repeated_error_does_not_pass(self) -> None:

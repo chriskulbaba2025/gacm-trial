@@ -1,0 +1,35 @@
+{
+  "tranche_id": "MA-19",
+  "objective": "Replace confirmed broken Charter approach and remove the unrelated application repeat veto. Preserve active application grants, historical evidence and separate production authorization; candidate only.",
+  "repository": "chriskulbaba2025/gacm-trial",
+  "base_branch": "main",
+  "start_sha": "94e936fd3451bfc4cf3501ef90537e77e2ec066b",
+  "model": "gpt-6.2-sol",
+  "allowed_paths": [
+    "CHARTER.md",
+    "docs/GACM_RED_QUEEN_TOKEN_EFFICIENCY_PROCESS_V1.md",
+    "docs/GACM_REPEAT_ERROR_LEARNING_V1.md",
+    "memory/repeat_errors.json",
+    "src/gacm/__main__.py",
+    "src/gacm/learning/repeat_errors.py",
+    "tests/test_repeat_error_learning.py",
+    "tranches/MA-19.json"
+  ],
+  "forbidden_paths": [
+    ".github/**",
+    "policy/**"
+  ],
+  "required_checks": [
+    "gacm-gate",
+    "governance-regression",
+    "gacm-autonomy"
+  ],
+  "retry_limit": 1,
+  "budget": "US$0 provider spend; no production or activation.",
+  "approver": "@chriskulbaba2025",
+  "declared_risk_class": "high",
+  "source_contract": {
+    "version": 1,
+    "work_branch": "gacm/ma-19"
+  }
+}
